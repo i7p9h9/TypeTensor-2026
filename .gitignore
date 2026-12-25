@@ -1,0 +1,12 @@
+.DS_Store
+# KiCad
+*-backups/
+*.kicad_prl
+*.lck
+~*
+fp-info-cache
+_autosave-*
+# Generated output
+build/
+hardware/fab/
+__pycache__/

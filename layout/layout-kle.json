@@ -1,0 +1,9 @@
+[
+{"name": "SplitOrthoBoard v1: 7+7 columns, 6 rows, 84 keys, 1u only, Choc v1, 18x17 mm"},
+["Esc", "F1", "F2", "F3", "F4", "F5", "Del", {"x": 2}, "F6", "F7", "F8", "F9", "F10", "F11", "F12"],
+["~\n`", "!\n1", "@\n2", "#\n3", "$\n4", "%\n5", "Bksp", {"x": 2}, "^\n6", "&\n7", "*\n8", "(\n9", ")\n0", "_\n-", "+\n="],
+["Tab", "Q", "W", "E", "R", "T", "Bksp", {"x": 2}, "Y", "U", "I", "O", "P", "{\n[", "}\n]"],
+["Shift", "A", "S", "D", "F", "G", "Enter", {"x": 2}, "H", "J", "K", "L", ":\n;", "\"\n'", "|\n\\"],
+["Shift", "Z", "X", "C", "V", "B", "Enter", {"x": 2}, "N", "M", "<\n,", ">\n.", "?\n/", "↑", "Shift"],
+["Ctrl", "Fn", "Win", "Alt", "Space", "Space", "Space", {"x": 2}, "Space", "Alt", "Ctrl", "Fn", "←", "↓", "→"]
+]
