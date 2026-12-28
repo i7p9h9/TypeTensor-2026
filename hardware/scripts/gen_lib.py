@@ -9,7 +9,7 @@ def fx(size=1.27, extra=""):
 
 # --- symbol -----------------------------------------------------------------
 def nano_symbol():
-    kinds = {"GND": "power_in", "RAW": "power_in", "VCC": "power_out", "RST": "input"}
+    kinds = dict.fromkeys(("GND", "RAW", "VCC", "RST"), "passive")   # reached through solder jumpers
     pins = []
     for n, name in sorted(NANO_PINS.items()):
         left = n <= 12
@@ -52,6 +52,18 @@ for s in "FB":
 choc.append(rect(-8.75, -8.25, 8.75, 8.25, "Dwgs.User", .1))
 footprint("Choc_V1_Reversible", "Kailh Choc v1 PG1350, reversible, soldered", "through_hole", choc, (0, -3))
 
+# The two tall-spot footprints overlap on purpose (only one is fitted), so they have no courtyard;
+# check.py verifies their clearances instead.
+# Tall spot, right half: a 1u switch turned by 90 degrees, soldered from the back side only.
+# Its posts fall into the stabilizer openings, so the plate locates it.
+footprint("Choc_V1_Tall_1u", "Choc v1 in a tall spot, back side only, located by the plate", "through_hole",
+    [th("1", -5.9, 0, 2, 1.2), th("2", -3.8, 5, 2, 1.2), rect(-6.9, -6.9, 6.9, 6.9, "B.Fab", .1)], (0, -3))
+# Tall spot, left half: 2u switch turned by 90 degrees. The slots hold its posts and clear those of the 1u switches.
+slot = lambda y: '(pad "" np_thru_hole oval (at 0 %g) (size 1.9 3.9) (drill oval 1.9 3.9) (layers %s))' % (y, CU)
+footprint("Choc_V1_Tall_2u", "Choc v1 2u vertical, front side only, plate-mount stabilizer", "through_hole",
+    [hole(0, 0, 3.4), slot(-4.5), slot(4.5), th("1", 5.9, 0, 2, 1.2), th("2", 3.8, 5, 2, 1.2),
+     rect(-6.9, -6.9, 6.9, 6.9, "F.Fab", .1), rect(-8.25, -17.75, 8.25, 17.75, "Dwgs.User", .1)], (0, -3))
+
 # Pro Micro outline 18x33. Header offset from the board end must be checked on a real part.
 FIRST, L, W = 3.8, 33.0, 18.0
 nano = []
@@ -59,10 +71,11 @@ for n in NANO_PINS:
     left = n <= 12
     nano.append(th(n, -7.62 if left else 7.62, FIRST + 2.54 * ((n - 1) if left else (24 - n)), 1.7, 1.0))
 for s in "FB":
-    nano += [rect(-W/2, 0, W/2, L, s + ".SilkS"), rect(-W/2, 0, W/2, L, s + ".CrtYd", .05), rect(-W/2, 0, W/2, L, s + ".Fab", .1),
+    nano += [rect(-W/2, 0, W/2, L, s + ".SilkS"), *[rect(x - 1.1, FIRST - 1.1, x + 1.1, FIRST + 11*2.54 + 1.1, s + ".CrtYd", .05) for x in (-7.62, 7.62)], rect(-W/2, 0, W/2, L, s + ".Fab", .1),
              text("USB", 0, 1.6, s + ".SilkS"), text("ANTENNA", 0, L - 1.6, s + ".SilkS")]
-nano += [text("FACE UP", 0, 15, "F.SilkS"), text("FACE DOWN", 0, 15, "B.SilkS")]
-footprint("nice_nano", "nice!nano or compatible. Face up on F, face down on B: same pinout", "through_hole", nano, (0, 18))
+for s in "FB":
+    nano += [text(t, 0, y, s + ".SilkS") for t, y in (("SOLDER ALL 8", 14), ("THIS SIDE ONLY", 15.5), ("CHIP FACE UP", 18.5))]
+footprint("nice_nano", "nice!nano or compatible, chip up on either side. Pads are numbered for the front; courtyard covers the pin rows only, jumpers sit between them", "through_hole", nano, (0, 18))
 
 # MSK12C02 land pattern on both sides, sharing the locating holes. 2 is the common contact.
 sw = [hole(-1.5, 0, .85), hole(1.5, 0, .85)]
@@ -75,6 +88,23 @@ for s, m in (("F", 1), ("B", -1)):
             sw.append(pad("", "smd", "roundrect", x, y, 1.05, .7, ly))
     sw += [rect(-3.35, -1.35, 3.35, 1.35, s + ".Fab", .1), rect(-4.4, -2.8, 4.4, 2.9, s + ".CrtYd", .05)]
 footprint("MSK12C02_Reversible", "Shouhan MSK12C02 slide switch, reversible", "smd", sw)
+
+# Bare row of wire holes for the inner edge, tight enough to sit next to a screw.
+footprint("Port_1x06", "Six wire holes, 2.54 mm pitch, for a magnetic connector or a module", "through_hole",
+    [th(i + 1, -2.54*i, 0, 1.7, 1.0) for i in range(6)] + [rect(-13.6, -.9, .9, .9, s + ".CrtYd", .05) for s in "FB"], (-6.35, 0))
+
+# Shouhan SK13D07VG5 drawing (2021-06-09): pins at -4, 0, 2, 4, frame legs 12.3 apart, body 12.8 x 4.5,
+# knob 4 mm long toward +y. The clip joins contacts 4 mm apart, so the pin at 0 is common.
+leg = lambda x: '(pad "" thru_hole oval (at %g 0) (size 1.4 2.2) (drill oval 0.8 1.6) (layers %s))' % (x, CU)
+slider = [leg(-6.15), leg(6.15)] + [th(n, x, 0, 1.5, .9) for n, x in (("1", -4), ("3", 0), ("2", 2), ("4", 4))]
+for s in "FB":
+    slider += [rect(-6.4, -2.25, 6.4, 2.25, s + ".Fab", .1), rect(-6.8, -2.4, 6.8, 2.4, s + ".CrtYd", .05)]
+slider.append(rect(-3, 2.25, 3, 6.25, "Dwgs.User", .1))
+footprint("SK13D07", "Shouhan SK13D07VG slide switch, 1P3T, right angle", "through_hole", slider)
+# Generic 3 x 6 x 4.3 mm tact switch with two legs 6.5 mm apart.
+tact = [th("1", -3.25, 0, 1.7, 1.0), th("2", 3.25, 0, 1.7, 1.0)]
+for s in "FB": tact += [rect(-3, -1.75, 3, 1.75, s + ".Fab", .1), rect(-4.2, -1.85, 4.2, 1.85, s + ".CrtYd", .05)]
+footprint("Tact_3x6_2pin", "Tact switch 3 x 6 mm, two legs, 6.5 mm pitch", "through_hole", tact)
 
 open(SYM_LIB, "w").write('(kicad_symbol_lib (version 20241209) (generator "gen_lib")\n' + nano_symbol() + '\n)\n')
 print("library written")

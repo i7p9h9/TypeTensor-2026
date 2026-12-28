@@ -1,5 +1,6 @@
 .DS_Store
 # KiCad
+.history/
 *-backups/
 *.kicad_prl
 *.lck

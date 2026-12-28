@@ -33,10 +33,20 @@ G = 1.27
 note("Key matrix, col2row. Same board for both halves; COL0 is next to the outer strip.", 95*G, 14*G)
 for r in range(ROWS):
     for c in range(COLS):
+        if (r, c) in SKIP: continue
         n, x, y = r * COLS + c + 1, (103 + 32*c) * G, (24 + 14*r) * G
-        sym("Switch", "SW_Push", "SW%d" % n, "Choc v1", x, y, (1, 2), fp=LIB + ":Choc_V1_Reversible", dref=(0, -5), hide_val=True)
+        sym("Switch", "SW_Push", "SW%d" % n, "Choc v1 2u" if (c, r) == WIDE else "Choc v1", x, y, (1, 2), fp=LIB + (":Choc_V1_Tall_1u" if (r, c) in TALL_CELLS else ":Choc_V1_Reversible"), dref=(0, -5), hide_val=True)
         sym("Device", "D", "D%d" % n, "1N4148", x + 7*G, y, (1, 2), rot=180, fp="Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal", dref=(1, -2.6), hide_val=True)
         label("COL%d" % c, x - 4*G, y, True); label("ROW%d" % r, x + 10*G, y, False)
+
+note("Tall 2u keys, left half only: each replaces the two 1u keys of its spot, in parallel with the upper one", 95*G, 108*G)
+for i, (c, r, _) in enumerate(TALL):
+    x, y = (103 + 32*i) * G, 116 * G
+    sym("Switch", "SW_Push", "SW%d" % (44 + i), "Choc v1 2u", x, y, (1, 2), fp=LIB + ":Choc_V1_Tall_2u", dref=(0, -5))
+    label("COL%d" % c, x - 4*G, y, True); label("TALL%d" % i, x + 4*G, y, False)
+    ux_, uy_ = (103 + 32*c + 4) * G, (24 + 14*r) * G          # node between the upper switch and its diode
+    items.append('(wire (pts (xy %g %g) (xy %g %g)) (stroke (width 0) (type default)) (uuid "%s"))' % (ux_, uy_, ux_, uy_ + 3*G, uid("w%d" % i)))
+    label("TALL%d" % i, ux_, uy_ + 3*G, False)
 
 note("Controller", 20*G, 14*G)
 ux, uy = 42*G, 32*G
@@ -44,7 +54,7 @@ sym(LIB, "nice_nano", "U1", "nice_nano", ux, uy, sorted(NANO_PINS), fp=LIB + ":n
 for n in NANO_PINS:
     left = n <= 12
     x, y = ux + (-15.24 if left else 15.24), uy - 13.97 + 2.54 * ((n-1) if left else (24-n))
-    net = NANO_NETS[n]
+    net = hole_net(n)
     label(net, x, y, left) if net else nc(x, y)
 
 note("Battery input and power switch", 20*G, 58*G)
@@ -58,14 +68,30 @@ for i, net in enumerate(("GND", "VBAT_SW")):
 
 note("Expansion port (GPIO only, no ESD parts yet)", 20*G, 88*G)
 sym("Connector_Generic", "Conn_01x06", "J2", "Expansion", 40*G, 98*G, range(1, 7), fp="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", dref=(0, -8), dval=(0, 11))
-for i, net in enumerate(("GND", "VCC", "SDA", "SCL", "INT", "DET")): label(net, 36*G, (94 + 2*i)*G, True)
+for i, net in enumerate(PORT): label(net, 36*G, (94 + 2*i)*G, True)
+sym("Connector_Generic", "Conn_01x06", "J4", "Inner edge", 70*G, 98*G, range(1, 7), fp=LIB + ":Port_1x06", dref=(0, -8), dval=(0, 11))
+for i, net in enumerate(PORT): label(net, 66*G, (94 + 2*i)*G, True)
+note("Bluetooth channel and pairing button, left half only. The button takes the free matrix position.", 95*G, 122*G)
+x, y = 150*G, 128*G + 0
+sym("Switch", "SW_SP3T", SLIDER, "SK13D07VG5", x, y, (1, 2, 3, 4), fp=LIB + ":SK13D07", dref=(0, -5), dval=(0, 5.5))
+for n, dx, dy in (("1", 4, -2), ("2", 4, 0), ("4", 4, 2), ("3", -4, 0)): label(SLIDER_NETS[n], x + dx*G, y + dy*G, dx < 0)
+x = 108*G
+sym("Switch", "SW_Push", BUTTON, "Pair", x, y, (1, 2), fp=LIB + ":Tact_3x6_2pin", dref=(0, -5), dval=(0, 3))
+sym("Device", "D", "D42", "1N4148", x + 7*G, y, (1, 2), rot=180, fp="Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal", dref=(1, -2.6), hide_val=True)
+label("COL6", x - 4*G, y, True); label("ROW5", x + 10*G, y, False)
 note("Reset pads", 20*G, 112*G)
 sym("Connector_Generic", "Conn_01x02", "J3", "Reset", 40*G, 118*G, (1, 2), fp="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", dref=(0, -3.5), dval=(0, 6))
 label("RST", 36*G, 118*G, True); label("GND", 36*G, 120*G, True)
 
+note("Side selection. Left half: close JP1-JP8 on the front. Right half: close JP11-JP18 on the back. Never both.", 20*G, 130*G)
+for i, (ref, n, back, net) in enumerate(JUMPERS):
+    x, y = (32 + 32*(i % 8))*G, (138 + 12*back)*G
+    sym("Jumper", "SolderJumper_2_Open", ref, "RIGHT" if back else "LEFT", x, y, (1, 2), fp="Jumper:" + JUMPER_FP, dref=(0, -2.6), dval=(0, 2.6), bom=False)
+    label("U%d" % n, x - 4*G, y, True); label(net, x + 4*G, y, False)
+
 os.makedirs(PCB_DIR, exist_ok=True)
 base = os.path.join(PCB_DIR, NAME)
-open(base + ".kicad_sch", "w").write('(kicad_sch (version 20250114) (generator "gen_sch") (generator_version "9.0") (uuid "%s") (paper "A3")\n(title_block (title "SplitOrthoBoard") (rev "0.1") (comment 1 "MIT License"))\n(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n' % (
+open(base + ".kicad_sch", "w").write('(kicad_sch (version 20250114) (generator "gen_sch") (generator_version "9.0") (uuid "%s") (paper "A3")\n(title_block (title "SplitOrthoBoard") (rev "0.5") (comment 1 "MIT License"))\n(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n' % (
     ROOT, "\n".join(lib_symbol(*u) for u in used), "\n".join(items)))
 row = '(lib (name "%s")(type "KiCad")(uri "%s")(options "")(descr ""))'
 open(os.path.join(PCB_DIR, "sym-lib-table"), "w").write("(sym_lib_table\n  (version 7)\n  %s\n)\n" % (row % (LIB, "${KIPRJMOD}/../lib/%s.kicad_sym" % LIB)))
