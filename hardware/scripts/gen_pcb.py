@@ -122,7 +122,7 @@ for back in (False, True):
     text("RIGHT HALF" if back else "LEFT HALF", 11, 62, back, 1.5)
     text("THIS SIDE UP", 11, 65, back, 1.2); text("DIODES BELOW", 11, 67.5, back, 1.2)
     text("Li-Po 602045", 11, 78, back, 1.2); text("PROTECTED CELL ONLY", 11, 80.5, back)
-    text("SplitOrthoBoard v0.7", 11, 92, back, 1.1); text("MIT", 11, 94.5, back)
+    text("TypeTensor-2026 v0.7", 11, 92, back, 1.1); text("CC BY-NC-ND 4.0", 11, 94.5, back)
     text("+", 10, 42.8, back, 1.4); text("-", 12.54, 42.8, back, 1.4); text("BAT", 11.27, 47.4, back)
     text("RST", 18.27, 47.4, back); text("PWR", 2.6, 52.6, back)
     for i, s in enumerate(PORT): text(s, 7.366 + 2.54*i, 54.1, back, .8)
@@ -184,7 +184,7 @@ print("tracks: %.0f mm, %.0f mm of them narrower than %.1f mm; ground areas left
 gnd = board.FindNet("GND")
 for l in (F, B): zone(corners(.4, .4, BOARD_W - .4, BOARD_H - .4), (l,), gnd)
 # Zones are filled by kicad-cli in build.sh: filling here ignores holes and the outline.
-tb = board.GetTitleBlock(); tb.SetTitle("SplitOrthoBoard"); tb.SetRevision("0.7"); tb.SetComment(0, "MIT License")
+tb = board.GetTitleBlock(); tb.SetTitle("TypeTensor-2026"); tb.SetRevision("0.7"); tb.SetComment(0, "CC BY-NC-ND 4.0")
 pcbnew.SaveBoard(out, board)
 vias = sum(isinstance(t, pcbnew.PCB_VIA) for t in board.GetTracks())
 print("board %.1f x %.1f mm, %d footprints, %d vias, unrouted: %s" % (BOARD_W, BOARD_H, len(board.GetFootprints()), vias, failed or "none"))

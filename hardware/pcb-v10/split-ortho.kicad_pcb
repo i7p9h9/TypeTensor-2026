@@ -8,9 +8,9 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "SplitOrthoBoard")
+		(title "TypeTensor-2026")
 		(rev "0.10")
-		(comment 1 "MIT License")
+		(comment 1 "CC BY-NC-ND 4.0")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -21012,7 +21012,7 @@
 			)
 		)
 	)
-	(gr_text "MIT"
+	(gr_text "CC BY-NC-ND 4.0"
 		(at 61 134.5 0)
 		(layer "F.SilkS")
 		(uuid "119a1f05-7bbe-4b00-84ef-6eb4de45fbaf")
@@ -21045,7 +21045,7 @@
 			)
 		)
 	)
-	(gr_text "SplitOrthoBoard v0.10"
+	(gr_text "TypeTensor-2026 v0.10"
 		(at 61 132 0)
 		(layer "F.SilkS")
 		(uuid "cda86b65-630c-4cc8-a29e-ac4d81f0567b")
@@ -21218,7 +21218,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "MIT"
+	(gr_text "CC BY-NC-ND 4.0"
 		(at 61 134.5 0)
 		(layer "B.SilkS")
 		(uuid "26f67076-3e85-43ec-a21a-85270ca374cd")
@@ -21254,7 +21254,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "SplitOrthoBoard v0.10"
+	(gr_text "TypeTensor-2026 v0.10"
 		(at 61 132 0)
 		(layer "B.SilkS")
 		(uuid "00122982-5190-4c40-8202-d993a71ed9d4")

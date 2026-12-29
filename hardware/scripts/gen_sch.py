@@ -66,12 +66,12 @@ for i, net in enumerate(("GND", "VBAT_SW")):
     x, y = (28 + 24*i)*G, 78*G
     sym("power", "PWR_FLAG", "#FLG%d" % (i+1), "PWR_FLAG", x, y, (1,), dval=(0, -4), bom=False); label(net, x, y, False)
 
-note("Port at the inner edge: joins the halves", 20*G, 88*G)
+note("Port at the inner edge: joins the halves, takes I2C modules", 20*G, 88*G)
 for ref, value, x in (("J4", "Inner edge", 40),):
     sym("Connector_Generic", "Conn_01x06", ref, value, x*G, 98*G, range(1, 7), fp=LIB + ":Port_1x06", dref=(0, -8), dval=(0, 11))
     for i, net in enumerate(PORT): label(net, (x - 4)*G, (94 + 2*i)*G, True)
 note("Battery link: fuse and resistor on each half", 20*G, 158*G)
-note("Pull-ups and series resistors for I2C", 90*G, 158*G)
+note("I2C pull-ups and series resistors, left half only", 90*G, 158*G)
 SMD = "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 for ref, name, value, fp, a, b, x in (
         ("F1", "Polyfuse", "0.35A hold", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder", "VBAT", "VBAT_F", 28),
@@ -102,7 +102,7 @@ for i, (ref, n, back, net) in enumerate(JUMPERS):
 
 os.makedirs(PCB_DIR, exist_ok=True)
 base = os.path.join(PCB_DIR, NAME)
-open(base + ".kicad_sch", "w").write('(kicad_sch (version 20250114) (generator "gen_sch") (generator_version "9.0") (uuid "%s") (paper "A3")\n(title_block (title "SplitOrthoBoard") (rev "0.10") (comment 1 "MIT License"))\n(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n' % (
+open(base + ".kicad_sch", "w").write('(kicad_sch (version 20250114) (generator "gen_sch") (generator_version "9.0") (uuid "%s") (paper "A3")\n(title_block (title "TypeTensor-2026") (rev "0.10") (comment 1 "CC BY-NC-ND 4.0"))\n(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n' % (
     ROOT, "\n".join(lib_symbol(*u) for u in used), "\n".join(items)))
 row = '(lib (name "%s")(type "KiCad")(uri "%s")(options "")(descr ""))'
 open(os.path.join(PCB_DIR, "sym-lib-table"), "w").write("(sym_lib_table\n  (version 7)\n  %s\n)\n" % (row % (LIB, "${KIPRJMOD}/../lib/%s.kicad_sym" % LIB)))

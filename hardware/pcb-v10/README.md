@@ -1,6 +1,6 @@
 # PCB v0.10
 
-The hand-edited v0.7 board with a symmetric port at the inner edge that joins the halves, and a battery link.
+The hand-edited v0.7 board with a symmetric port at the inner edge that joins the halves or takes an I2C expansion board, and a battery link.
 156.9 x 108 mm: 6.35 mm added at the inner edge. **Untested: do not order before the checks in `docs/plan.md`.**
 Controller, jumpers and switches are described in [v0.5](../pcb/README.md), diode places in [v0.7](../pcb-v07/README.md);
 the expansion section of v0.5 no longer applies.
@@ -15,6 +15,7 @@ the expansion section of v0.5 no longer applies.
 - Turned around, power stays right and only `SDA` and `SCL` swap: I2C does not work, nothing is damaged.
 - Shifted by one contact, `B+` meets `GND`; the fuse and the resistor limit the current. A shift by two puts `B+` on a
   signal, so the case must not allow it.
+- In version 1 this is the only place for expansion boards: on the left half, or between the halves if the board passes all six contacts through.
 - There is no 3.3 V, interrupt or detect line. A module needs its own low-quiescent 3.3 V regulator, open-drain I2C and no pull-ups.
 - Hole pitch and position are for wires. Check the footprint of the magnetic connector before soldering one directly.
 
@@ -31,7 +32,8 @@ of the joined halves about 12 mm further apart than the normal pitch, plus whate
 
 ## Other parts
 
-- `R2`, `R3`: 330 ohm in series with `SDA`, `SCL`. `R4`, `R5`: 4.7 kohm pull-ups. All 0805, needed only for modules, not for joining the halves.
+- `R2`, `R3`: 330 ohm in series with `SDA`, `SCL`. `R4`, `R5`: 4.7 kohm pull-ups. All 0805. Fit them on the **left half only**: they are needed for modules,
+  and without them the right controller stays off the shared I2C lines when the halves are joined.
 - `F1`, `R1`-`R5` and `C1` are always on the front of the board: that is the upper side of the left half and the lower side of the right one.
 - `INT` and `DET` now go only to the Bluetooth slider.
 

@@ -1,6 +1,6 @@
-# SplitOrthoBoard
+# TypeTensor-2026
 
-An open-source, low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 2030.
+A low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 2030.
 
 **Status: PCB v0.10 and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
 
@@ -10,7 +10,8 @@ An open-source, low-profile, wireless split ortholinear keyboard inspired by the
 - Kailh Choc v1 switches
 - One reversible PCB used for both halves
 - nice!nano-compatible nRF52840 controllers running ZMK, 3 Bluetooth hosts selected by a slider
-- Planned: magnets to join the halves and to stack them for transport, magnetic charging, an expansion port
+- Planned: magnets to join the halves and to stack them for transport, magnetic charging
+- The port at the inner edge joins the halves and takes I2C expansion boards
 
 | Path | Contents |
 |---|---|
@@ -27,4 +28,16 @@ An open-source, low-profile, wireless split ortholinear keyboard inspired by the
 | `firmware/` | ZMK configuration |
 | `case/` | Case, after the PCB is proven |
 
-Licensed under the [MIT License](LICENSE).
+## Contributing
+
+**Pull requests are not accepted for now.** You are welcome to use the project as it is.
+
+## License
+
+[CC BY-NC-ND 4.0](LICENSE) with a permission to build. In short:
+
+- You may download the files, share them unchanged with attribution, and build keyboards for yourself, including ordering the boards from a manufacturer.
+- You may not sell the files or anything made from them, or publish modified versions.
+
+These terms are temporary; a more permissive license may follow. Older board folders still carry the former name
+and the MIT note in their drawings; the terms above apply to the current state of the whole repository.
