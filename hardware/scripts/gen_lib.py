@@ -101,6 +101,22 @@ for s in "FB":
     slider += [rect(-6.4, -2.25, 6.4, 2.25, s + ".Fab", .1), rect(-6.8, -2.4, 6.8, 2.4, s + ".CrtYd", .05)]
 slider.append(rect(-3, 2.25, 3, 6.25, "Dwgs.User", .1))
 footprint("SK13D07", "Shouhan SK13D07VG slide switch, 1P3T, right angle", "through_hole", slider)
+# SOD-123 for either side: every pad is on both layers, joined by a small plated hole beyond the lead end.
+diode = ['(pad "%s" thru_hole roundrect (at %g 0) (size 1.7 1.3) (drill 0.3 (offset %g 0)) (layers %s) (roundrect_rratio 0.15))' % (n, 2.55*s, -.5*s, CU) for n, s in (("1", -1), ("2", 1))]
+for s in "FB":
+    diode += [rect(-1.35, -.8, 1.35, .8, s + ".Fab", .1), rect(-3.35, -1, 3.35, 1, s + ".CrtYd", .05), rect(-3.2, -.65, -3.2, .65, s + ".SilkS", .15).replace("fp_rect", "fp_line").replace(" (fill no)", "")]
+footprint("D_SOD-123_Reversible", "SOD-123 diode, solderable on either side, pad 1 is the cathode", "smd", diode, (0, 0))
+# Either diode on either side: SOD-123 pads on both layers between the holes of a DO-35. The holes join the
+# layers and stay clear of the SMD pads; the necks between them are under the mask.
+diode = []
+for n, k in (("1", -1), ("2", 1)):
+    diode.append(th(n, 3.81*k, 0, 1.4, .7))
+    for s in "FB":
+        diode += [pad(n, "smd", "rect", 1.775*k, 0, 1.15, 1.2, '"%s.Cu" "%s.Mask" "%s.Paste"' % (s, s, s)),
+                  pad(n, "smd", "rect", 2.9*k, 0, 1.4, .5, '"%s.Cu"' % s)]
+for s in "FB":
+    diode += [rect(-1.35, -.8, 1.35, .8, s + ".Fab", .1), rect(-4.75, -1, 4.75, 1, s + ".CrtYd", .05), rect(-4.8, -.65, -4.8, .65, s + ".SilkS", .15).replace("fp_rect", "fp_line").replace(" (fill no)", "")]
+footprint("D_SOD-123_DO-35_Reversible", "SOD-123 or DO-35 (7.62 mm) diode, solderable on either side, pad 1 is the cathode", "through_hole", diode, (0, 0))
 # Generic 3 x 6 x 4.3 mm tact switch with two legs 6.5 mm apart.
 tact = [th("1", -3.25, 0, 1.7, 1.0), th("2", 3.25, 0, 1.7, 1.0)]
 for s in "FB": tact += [rect(-3, -1.75, 3, 1.75, s + ".Fab", .1), rect(-4.2, -1.85, 4.2, 1.85, s + ".CrtYd", .05)]

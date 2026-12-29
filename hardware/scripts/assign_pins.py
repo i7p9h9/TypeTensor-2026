@@ -5,14 +5,13 @@ Usage: gen_pcb.py NETLIST --dump FILE, then assign_pins.py FILE SECONDS. Copy th
 """
 import multiprocessing as mp, pickle, random, sys, time
 from router import Router, net_order
-W, H, PADS, CUTS, KEEP, CODE, HOLES, INDEX = pickle.load(open(sys.argv[1], "rb"))
-FREE_HOLES = list(range(5, 21))
-FREE_HOLES = [n for n in FREE_HOLES if HOLES.get(n)]
+W, H, PADS, CUTS, KEEP, CODE, HOLES, INDEX, FIXED = pickle.load(open(sys.argv[1], "rb"))
+FREE_HOLES = list(range(5, 14))            # the columns are laid out by hand, see matrix_tracks.py
 power = {CODE[n] for n in ("VBAT", "VBAT_SW", "VCC", "GND")}
 def score(job):
     nets, seed = job; pads = list(PADS)
     for n, name in zip(FREE_HOLES, nets): pads[INDEX[n]] = (CODE[name],) + pads[INDEX[n]][1:]
-    r = Router(W, H, pads, CUTS, KEEP, power)
+    r = Router(W, H, pads, CUTS, KEEP, power, FIXED)
     order = net_order(CODE, r.terms, seed); failed = r.run(order, tries=8, passes=2, log=lambda s: None)
     if failed: return 1e6 + len(failed), 0, job
     return sum(r.cost(n) for n in order), sum(map(len, r.vias.values())), job

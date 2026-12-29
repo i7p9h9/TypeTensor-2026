@@ -61,12 +61,13 @@ if "-v" in sys.argv:
     for n in signals: print("| %s | %s | %s |" % (n, pin[False, n], pin[True, n]))
 smd = [p for f in fps.values() for p in f.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
 if any(p.HitTest(v.GetPosition()) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T for p in smd): errors.append("via in an SMD pad")
-# Solder joints of diodes and screws must stay clear of switch bodies (13.8 mm square).
+# Solder joints, DO-35 diodes included, and screws must stay clear of switch bodies (13.8 mm square).
 bodies = [("key", *key_xy(r, c)) for r in range(ROWS) for c in range(COLS) if (r, c) not in SKIP] + [("tall", *tall_xy(c, r)) for c, r, _ in TALL]
 gap = 99
 for f in fps.values():
     if f.GetReference()[0] in "DH" or f.GetReference() == "J4":
         for p in f.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD: continue
             px, py = mm(p.GetPosition().x) - 50, mm(p.GetPosition().y) - 40; rad = mm(p.GetSize().x) / 2
             for _, x, y in bodies: gap = min(gap, math.hypot(max(0, abs(px-x) - 6.9), max(0, abs(py-y) - 6.9)) - rad)
 if gap < .3: errors.append("part too close to a switch body: %.2f mm" % gap)

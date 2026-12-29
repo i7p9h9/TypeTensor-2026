@@ -2,7 +2,7 @@
 
 An open-source, low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 2030.
 
-**Status: PCB v0.5 and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
+**Status: PCB v0.10 and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
 
 ![Left half, top side](docs/img/pcb-top.png)
 
@@ -17,6 +17,10 @@ An open-source, low-profile, wireless split ortholinear keyboard inspired by the
 | `docs/` | Plan and shopping list (in Russian) |
 | `layout/` | Layout for Keyboard Layout Editor |
 | `hardware/pcb/` | KiCad project |
+| `hardware/pcb-v10/` | Current board: symmetric port at the inner edge joins the halves and links their batteries |
+| `hardware/pcb-v09/`, `hardware/pcb-v08/` | Older variants with the port at the outer edge and at both edges |
+| `hardware/pcb-v07/` | Older variant: parallel-track matrix, places for SOD-123 or DO-35 diodes |
+| `hardware/pcb-v06/` | Older variant, SOD-123 only |
 | `hardware/plate/` | Switch plates, left and right |
 | `hardware/lib/` | Project symbols and footprints |
 | `hardware/scripts/` | Board generation and checks |

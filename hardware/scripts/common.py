@@ -2,7 +2,7 @@
 import os, uuid
 
 HW = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PCB_DIR = os.path.join(HW, "pcb")
+PCB_DIR = os.path.join(HW, os.environ.get("PCB_OUT", "pcb"))     # PCB_OUT=folder writes elsewhere
 NAME = "split-ortho"
 LIB = "SplitOrtho"
 SYM_LIB = os.path.join(HW, "lib", LIB + ".kicad_sym")
@@ -26,13 +26,16 @@ NANO_PINS = {1: "P0.06", 2: "P0.08", 3: "GND", 4: "GND", 5: "P0.17", 6: "P0.20",
 # row of the module is meant for low-frequency signals only.
 NANO_NETS = {1: "SDA", 2: "SCL", 3: "GND", 4: "GND", 5: "INT", 6: "DET",
              7: "BT", 24: "VBAT_SW", 23: "GND", 22: "RST", 21: "VCC"}
-NANO_NETS.update({8: "ROW0", 13: "ROW1", 9: "ROW2", 10: "ROW3", 11: "ROW4", 12: "ROW5"})
-NANO_NETS.update({20 - c: "COL%d" % c for c in range(COLS)})
+NANO_NETS.update({8: "ROW0", 13: "ROW1", 12: "ROW2", 11: "ROW3", 10: "ROW4", 9: "ROW5"})
+# The farthest column takes the rearmost pin, so the columns fan out along the rear edge without crossing.
+NANO_NETS.update({14 + c: "COL%d" % c for c in range(COLS)})
 # The controller always faces up, so on the flipped right half pin n lands in hole 25 - n (holes are
 # numbered as pins of the left half). Rows 1-4 mix power with signals: solder jumpers join each of these
 # holes to its left-half net on the front and to its right-half net on the back. The other holes carry
 # GPIO only and are remapped in firmware.
-PORT = ("GND", "VCC", "SDA", "SCL", "INT", "DET")
+# The same port on both edges, for a module or for the other half. It is symmetric: turned around, only SDA and
+# SCL swap. LINK is the battery behind a fuse and a resistor.
+PORT = ("LINK", "GND", "SDA_X", "SCL_X", "GND", "LINK")
 JUMPER_HOLES = [1, 2, 3, 4, 24, 23, 22, 21]
 def hole_net(n):
     return "U%d" % n if n in JUMPER_HOLES else NANO_NETS[n]
@@ -59,6 +62,18 @@ SKIP = {(WIDE[1], WIDE[0] + 1)}
 # pad 3 is the common one, pads 1, 2, 4 are selected by the knob from the rear to the front.
 BUTTON, SLIDER = "SW42", "SW48"
 SLIDER_NETS = {"1": "INT", "2": "DET", "3": "GND", "4": "BT"}
+
+DIODE_FP = "D_SOD-123_DO-35_Reversible"
+ROW_DY = -2.6                            # row tracks and cathodes, relative to the key centre
+def diode_xy(r, c):
+    """Centre of the diode; it stands upright, cathode toward the rear, to the right of its key."""
+    x, y = STRIP + PITCH_X * (c + 1), PITCH_Y * (r + .5) + ROW_DY + 2.05
+    if (r, c) in SKIP: return 13.8, 24.6                       # pairing button, lies under the controller
+    if (r, c) == (WIDE[1], WIDE[0]): return 125, 96.7          # between a stabilizer opening and the key
+    if r == 0: y += .65                                        # clears the column fan and the VCC track
+    if c == 5: x = 131.9                                       # columns 5 and 6 share a gap
+    if c == 6: x = 134.0
+    return x, y
 
 SCREWS = [(43, 18), (133, 18), (25, 54), (97, 54), (43, 90), (115, 90)]
 

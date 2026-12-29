@@ -46,9 +46,9 @@ def net_order(code, terms, seed):
     return [code[n] for n in sorted((n for n in sorted(code) if n != "GND" and len(terms.get(code[n], [])) > 1), key=lambda n: (rank(n), rnd.random()))]
 
 class Router:
-    def __init__(self, w, h, pads, cuts, keep, power=()):
+    def __init__(self, w, h, pads, cuts, keep, power=(), fixed=None):
         """pads: (net or -1, x, y, hx, hy, round, layers, smd, clearance); cuts, keep: boxes x0, y0, x1, y1."""
-        self.w, self.h, self.pads, self.cuts, self.keep, self.power = w, h, pads, cuts, keep, power
+        self.w, self.h, self.pads, self.cuts, self.keep, self.power, self.fixed = w, h, pads, cuts, keep, power, fixed or {}
         self.nx, self.ny = int(w/G) + 1, int(h/G) + 1; self.n = self.nx * self.ny
         self.segs, self.vias, self.terms = {}, {}, {}      # per net: [layer, a, z, half width], (x, y)
         for p in pads:
@@ -165,7 +165,13 @@ class Router:
             _, i, j, new = best; pts = pts[:i] + new + pts[j+1:]
         return pts, room
     # --- nets -------------------------------------------------------------------------------
-    def rip(self, net): self.segs[net] = []; self.vias[net] = []
+    def rip(self, net): self.segs[net] = [list(s) for s in self.fixed.get(net, [])]; self.vias[net] = []
+    def grow(self, s, net, tree, exact):
+        """Any point of a track can take the next branch."""
+        l, a, z, _ = s; k = max(1, round(math.dist(a, z)/G))
+        for i in range(k + 1):
+            q = (a[0] + (z[0]-a[0])*i/k, a[1] + (z[1]-a[1])*i/k); c = l*self.n + round(q[1]/G)*self.nx + round(q[0]/G)
+            if self.own[c] == net: tree.add(c); exact.setdefault(c, q)
     def route(self, net):
         """Join all pads of a net. Returns the number of pads left out."""
         N, nx = self.n, self.nx; cell = lambda x, y: round(y/G)*nx + round(x/G)
@@ -174,7 +180,12 @@ class Router:
         for p in pts:
             for l in p[6]: exact[l*N + cell(p[1], p[2])] = (p[1], p[2])
         # Start from the pad nearest to the middle of the net.
-        first = pts.pop(0); tree |= {l*N + cell(first[1], first[2]) for l in first[6]}
+        if self.segs[net]:                                      # tracks laid out beforehand
+            for s in self.segs[net]:
+                self.claim_seg(s, net); self.grow(s, net, tree, exact)
+            touched = lambda p: any(l in p[6] and d_box(a, z, (p[1]-p[3]*.5, p[2]-p[4]*.5, p[1]+p[3]*.5, p[2]+p[4]*.5)) < .01 for l, a, z, _ in self.segs[net])
+            for p in [p for p in pts if touched(p)]: pts.remove(p); tree |= {l*N + cell(p[1], p[2]) for l in p[6]}
+        else: first = pts.pop(0); tree |= {l*N + cell(first[1], first[2]) for l in first[6]}
         while pts:
             goal = {l*N + cell(p[1], p[2]): p for p in pts for l in p[6]}
             path = self.search(net, tree, goal, tht)
@@ -199,16 +210,15 @@ class Router:
                 for a, z in zip(p, p[1:]):
                     if math.dist(a, z) < 1e-6: continue
                     s = [l, a, z, math.floor(hw*40 + 1e-6)/40]; self.segs[net].append(s); self.claim_seg(s, net)
-                    k = max(1, round(math.dist(a, z)/G))
-                    for i in range(k + 1):                      # any point of the net can take the next branch
-                        q = (a[0] + (z[0]-a[0])*i/k, a[1] + (z[1]-a[1])*i/k); c = l*N + cell(*q)
-                        if self.own[c] == net: tree.add(c); exact.setdefault(c, q)
+                    self.grow(s, net, tree, exact)
             tree |= {l*N + cell(p[1], p[2]) for p in self.terms[net] if p not in pts for l in p[6]}
         return 0
     def cost(self, net): return sum(math.dist(a, z) for _, a, z, _ in self.segs[net]) + 15*len(self.vias[net]) + 1*len(self.segs[net])
     def run(self, order, tries=25, passes=2, log=print):
         for attempt in range(tries):
-            self.segs, self.vias = {}, {}; self.reset(); failed = [n for n in order if self.route(n)]
+            self.segs, self.vias = {}, {}
+            for n in set(order) | set(self.fixed): self.rip(n)
+            self.reset(); failed = [n for n in order if self.route(n)]
             log("attempt %d: %d nets failed" % (attempt, len(failed)))
             if not failed: break
             order = failed + [n for n in order if n not in failed]
@@ -219,7 +229,17 @@ class Router:
                 self.rip(net); self.reset()
                 if self.route(net) or self.cost(net) > old[2] - .01: self.segs[net], self.vias[net] = old[:2]
             log("pass %d: %.0f mm, %d vias" % (k + 1, sum(math.dist(a, z) for n in order for _, a, z, _ in self.segs[n]), sum(len(self.vias[n]) for n in order)))
+        for net in order: self.prune(net)
         self.reset(); return []
+    def prune(self, net):
+        """Drop stubs that lead nowhere."""
+        while True:
+            for s in self.segs[net]:
+                if s in self.fixed.get(net, []): continue
+                loose = lambda e: not (any(o is not s and o[0] == s[0] and d_pt(e, o[1], o[2]) < .02 for o in self.segs[net]) or any(math.dist(e, v) < .02 for v in self.vias[net])
+                                       or any(s[0] in p[6] and abs(e[0]-p[1]) <= p[3] and abs(e[1]-p[2]) <= p[4] for p in self.terms[net]))
+                if loose(s[1]) or loose(s[2]): self.segs[net].remove(s); break
+            else: return
     # --- ground -----------------------------------------------------------------------------
     def stitch(self, gnd, smallest=2.0):
         """Fewest vias that tie every poured area larger than `smallest` mm2 to the rest."""

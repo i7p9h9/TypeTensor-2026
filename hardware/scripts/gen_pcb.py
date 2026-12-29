@@ -6,6 +6,7 @@ import math, sys
 import xml.etree.ElementTree as ET
 import pcbnew
 from common import *
+from matrix_tracks import tracks
 from router import Router, net_order, CLEAR, VIA, DRILL, WIDE_SIGNAL
 
 mm = pcbnew.FromMM
@@ -51,15 +52,8 @@ for r in range(ROWS):
         n, (x, y) = r * COLS + c + 1, key_xy(r, c)
         side = TALL_CELLS.get((r, c))
         place("SW%d" % n, x, y, 180 if side == -1 else 0)
-        # Next to an outward stabilizer opening the diode moves aside.
-        dx = -10.3 if side == -1 else -9
-        x, y = cell_xy(r, c)
-        # Diode sits in the gap between switch bodies, cathode toward the rear.
-        for rot in (90, 270):
-            d = place("D%d" % n, x + dx, y - 3.81, rot, back=True)
-            if pad_xy(d, "2") == (round(x + dx, 3), round(y + 3.81, 3)): break
-            board.Remove(d)
-        assert pad_xy(d, "1") == (round(x + dx, 3), round(y - 3.81, 3)), pad_xy(d, "1")
+for r in range(ROWS):
+    for c in range(COLS): place("D%d" % (r*COLS + c + 1), *diode_xy(r, c), 0 if (r, c) in SKIP else 270)
 # Openings for the stabilizer feet and wire (after marbastlib STAB_choc_2u), widened to clear
 # the posts of the 1u switches. Next to the inner edge the wire opening is a notch in the outline.
 OPEN, NOTCH = [], []
@@ -76,7 +70,7 @@ for e in (-1, 1):
     for x0, x1, y0, y1 in ((9.35, 14.65, -3.2, 2.3), (10, 14, -9, -5.5)):
         OPEN.append((min(wx + e*x0, wx + e*x1), wy + y0, max(wx + e*x0, wx + e*x1), wy + y1))
 NOTCH.sort(key=lambda b: b[1])
-SEED = 7                                 # routing order, found by assign_pins.py
+SEED = 18                                 # routing order, found by assign_pins.py
 NX, NY = 13.8, .518                      # header pins fall on the routing grid
 u1 = place("U1", NX, NY)
 for ref, n, back, _ in JUMPERS:          # pad 1 faces its hole
@@ -92,8 +86,6 @@ place("J2", 7.366, 52.07, 90); place("J1", 10, 45, 90); place("J3", 17, 45, 90)
 # Slider at the outer edge, knob pointing out, pad 1 toward the rear; pairing button in front of it.
 sl = place(SLIDER, 2.4, 8, 270); assert pad_xy(sl, "1")[1] < pad_xy(sl, "4")[1]
 place(BUTTON, 2.4, 20.6, 270)
-d = place("D42", 10, 24.6, 0, back=True)
-if pad_xy(d, "2")[0] < 10: d.SetPosition(P(17.62, 24.6))
 sw = place("SW43", 2.0, 47, 270); assert pad_xy(sw, "2")[0] > 2
 for i, (x, y) in enumerate(SCREWS):
     fp = pcbnew.FootprintLoad(os.path.join(KICAD, "footprints/MountingHole.pretty"), "MountingHole_2.2mm_M2")
@@ -102,11 +94,6 @@ for i, (x, y) in enumerate(SCREWS):
     board.Add(fp); fp.SetPosition(P(x, y))
 for fp in board.GetFootprints():
     fp.Reference().SetVisible(False); fp.Value().SetVisible(False)
-
-for ref in ("D1", "D8"):                 # their K mark would fall on the controller outline: move it across
-    for t in board.FindFootprintByReference(ref).GraphicalItems():
-        if isinstance(t, pcbnew.PCB_TEXT) and t.GetText() == "K" and t.GetLayer() == pcbnew.B_SilkS:
-            q = t.GetPosition(); t.SetPosition(P(50 - (pcbnew.ToMM(q.x) - OX), pcbnew.ToMM(q.y) - OY))
 
 # --- outline, silkscreen -------------------------------------------------------
 def shape(kind, x0, y0, x1, y1, layer, w):
@@ -126,16 +113,16 @@ k = R * (1 - math.sqrt(.5))
 for s, m, e in (((0, R), (k, k), (R, 0)), ((BOARD_W-R, 0), (BOARD_W-k, k), (BOARD_W, R)),
                 ((BOARD_W, BOARD_H-R), (BOARD_W-k, BOARD_H-k), (BOARD_W-R, BOARD_H)), ((R, BOARD_H), (k, BOARD_H-k), (0, BOARD_H-R))):
     a = pcbnew.PCB_SHAPE(board); a.SetShape(pcbnew.SHAPE_T_ARC); a.SetArcGeometry(P(*s), P(*m), P(*e)); a.SetLayer(E_); a.SetWidth(mm(.1)); board.Add(a)
-BAT = (1, 58, 21, 104)
+BAT = (.6, 58, 21.4, 103)
 def text(s, x, y, back, size=1, rot=0):
     t = pcbnew.PCB_TEXT(board); t.SetText(s); t.SetPosition(P(x, y)); t.SetTextSize(V(size, size)); t.SetTextThickness(mm(size*.15))
     t.SetLayer(pcbnew.B_SilkS if back else pcbnew.F_SilkS); t.SetMirrored(back); t.SetTextAngleDegrees(rot); board.Add(t)
 for back in (False, True):
     shape(pcbnew.SHAPE_T_RECT, *BAT, pcbnew.B_SilkS if back else pcbnew.F_SilkS, .15)
     text("RIGHT HALF" if back else "LEFT HALF", 11, 62, back, 1.5)
-    text("THIS SIDE UP", 11, 65, back, 1.2)
+    text("THIS SIDE UP", 11, 65, back, 1.2); text("DIODES BELOW", 11, 67.5, back, 1.2)
     text("Li-Po 602045", 11, 78, back, 1.2); text("PROTECTED CELL ONLY", 11, 80.5, back)
-    text("SplitOrthoBoard v0.5", 11, 92, back, 1.1); text("MIT", 11, 94.5, back)
+    text("SplitOrthoBoard v0.7", 11, 92, back, 1.1); text("MIT", 11, 94.5, back)
     text("+", 10, 42.8, back, 1.4); text("-", 12.54, 42.8, back, 1.4); text("BAT", 11.27, 47.4, back)
     text("RST", 18.27, 47.4, back); text("PWR", 2.6, 52.6, back)
     for i, s in enumerate(PORT): text(s, 7.366 + 2.54*i, 54.1, back, .8)
@@ -166,14 +153,25 @@ for p in board.GetPads():
     q, bb = p.GetPosition(), p.GetBoundingBox(); hx, hy = pcbnew.ToMM(bb.GetWidth())/2, pcbnew.ToMM(bb.GetHeight())/2
     npth = p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
     ls = (0, 1) if npth else tuple(i for i, l in enumerate((F, B)) if p.IsOnLayer(l))
+    q = bb.GetCenter()                     # not the hole: the diode pads have it at one end
     pads.append((-1 if npth else p.GetNetCode() or -1, pcbnew.ToMM(q.x) - OX, pcbnew.ToMM(q.y) - OY, hx, hy,
                  p.GetShape() in (pcbnew.PAD_SHAPE_CIRCLE, pcbnew.PAD_SHAPE_OVAL), ls, len(ls) == 1, .25 if npth else CLEAR))
 code = {n: board.FindNet(n).GetNetCode() for n in map(str, board.GetNetsByName())}
-router = Router(BOARD_W, BOARD_H, pads, OPEN + NOTCH, KEEP, {code[n] for n in POWER_NETS})
+fixed = {}
+for k, v in tracks(lambda n: pad_xy(u1, str(n))).items(): fixed[pin_net[k].GetNetCode() if isinstance(k, tuple) else code[k]] = v
+router = Router(BOARD_W, BOARD_H, pads, OPEN + NOTCH, KEEP, {code[n] for n in POWER_NETS}, fixed)
+for net, v in fixed.items():             # the hand layout must respect the rules too
+    router.segs[net] = v; router.vias[net] = []
+for net, v in fixed.items():
+    for l, a, z, hw in v:
+        r_ = router.room(a, z, router.around(net, l, (min(a[0], z[0]), min(a[1], z[1]), max(a[0], z[0]), max(a[1], z[1]))))
+        if r_ < hw - .001: print("tight: %s %s-%s layer %d, room %.2f of %.2f" % (board.FindNet(net).GetNetname(), a, z, l, r_, hw))
 if "--dump" in sys.argv:                 # input for scripts/assign_pins.py
-    import pickle; pickle.dump((BOARD_W, BOARD_H, pads, OPEN + NOTCH, KEEP, code, {int(p.GetNumber()): p.GetNetname() for p in u1.Pads()}, {int(p.GetNumber()): i for i, p in enumerate(board.GetPads()) if p.GetParentFootprint().GetReference() == "U1"}), open(sys.argv[-1], "wb")); os._exit(0)
+    import pickle; pickle.dump((BOARD_W, BOARD_H, pads, OPEN + NOTCH, KEEP, code, {int(p.GetNumber()): p.GetNetname() for p in u1.Pads()},
+        {int(p.GetNumber()): i for i, p in enumerate(board.GetPads()) if p.GetParentFootprint().GetReference() == "U1"}, fixed), open(sys.argv[-1], "wb")); os._exit(0)
+if "--place" in sys.argv: router.terms = {code["GND"]: router.terms[code["GND"]]}       # placement only, no tracks
 failed = [board.FindNet(n).GetNetname() for n in router.run(net_order(code, router.terms, SEED))]
-islands = router.stitch(code["GND"])
+islands = 0 if "--place" in sys.argv else router.stitch(code["GND"])
 length, narrow = 0, 0
 for net in router.segs:
     for l, a, z, hw in router.segs[net]:
@@ -181,12 +179,12 @@ for net in router.segs:
         length += math.dist(a, z); narrow += math.dist(a, z) * (2*hw < WIDE_SIGNAL - .001)
     for x, y in router.vias[net]:
         v = pcbnew.PCB_VIA(board); v.SetPosition(P(x, y)); v.SetWidth(mm(VIA)); v.SetDrill(mm(DRILL)); v.SetNetCode(net); board.Add(v)
-print("tracks: %.0f mm, %.0f mm of them narrower than %.1f mm; ground areas left out: %.0f mm2; ground vias: %d" % (length, narrow, WIDE_SIGNAL, islands, len(router.vias[code["GND"]])))
+print("tracks: %.0f mm, %.0f mm of them narrower than %.1f mm; ground areas left out: %.0f mm2; ground vias: %d" % (length, narrow, WIDE_SIGNAL, islands, len(router.vias.get(code["GND"], []))))
 
 gnd = board.FindNet("GND")
 for l in (F, B): zone(corners(.4, .4, BOARD_W - .4, BOARD_H - .4), (l,), gnd)
 # Zones are filled by kicad-cli in build.sh: filling here ignores holes and the outline.
-tb = board.GetTitleBlock(); tb.SetTitle("SplitOrthoBoard"); tb.SetRevision("0.5"); tb.SetComment(0, "MIT License")
+tb = board.GetTitleBlock(); tb.SetTitle("SplitOrthoBoard"); tb.SetRevision("0.7"); tb.SetComment(0, "MIT License")
 pcbnew.SaveBoard(out, board)
 vias = sum(isinstance(t, pcbnew.PCB_VIA) for t in board.GetTracks())
 print("board %.1f x %.1f mm, %d footprints, %d vias, unrouted: %s" % (BOARD_W, BOARD_H, len(board.GetFootprints()), vias, failed or "none"))
