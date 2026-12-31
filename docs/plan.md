@@ -1,78 +1,91 @@
-# План
+# Plan
 
-## Решения для v1
+## Decisions for v1
 
-| Тема | Решение |
+| Topic | Decision |
 |---|---|
-| Раскладка | 7+7 колонок, 6 рядов, 79 клавиш. Пробел 2u на обеих половинах, слева ещё вертикальные 2u: Backspace, Enter, Shift. Остальные 1u |
-| Свичи и шаг | Kailh Choc v1, 18×18 мм, пайка без сокетов, пластина FR4 1,2 мм |
-| Плата | Одна двусторонняя плата на обе половины, 2 слоя, 1,2 или 1,6 мм |
-| Контроллер | Совместимый с nice!nano (18×33 мм), на панельках, чипом вверх на обеих половинах. Половина выбирается 8 паяными перемычками |
-| Боковая полоса | Около 25 мм по внешнему краю: контроллер, антенный зазор, выключатель, батарея |
-| Связь | Половины между собой и с хостами по BLE, 3 профиля |
-| Зарядка v1 | USB-C с магнитным переходником. Сомкнутые половины заряжаются вместе: батареи связаны через предохранитель и 2,2 Ом на каждой |
-| Порт | Один, на внутреннем крае: `B+ GND SDA SCL GND B+`. Соединяет половины, сюда же подключаются платы расширения по I2C. Резисторы I2C паяются только на левой половине |
-| Лицензия | Пока CC BY-NC-ND 4.0: собирать для себя можно, продавать нельзя. Pull request не принимаются. Переход на MIT обсудить с коллегами |
-| Энкодер | Только через модуль расширения |
+| Layout | Variant 3b: 8 columns and 43 keys on the left, 9 columns and 49 keys on the right, 6 rows, 92 keys in total. [See the layout](layout.html), source in `layout/layout-kle.json`. Ten keys are 2u: tall Backspace, Enter and Shift, wide Space and Alt on each half. The rest are 1u |
+| Switches and pitch | Kailh Choc v1, 19×19 mm (was 18×18: the bridges in the switch plate came out too narrow), soldered without sockets, FR4 plate 1.2 mm |
+| Board | Two different halves on one 179×274 mm panel, one above the other, joined by break-off tabs. 2 layers, 1.2 or 1.6 mm. The halves differ in width: 160 and 179 mm |
+| Controller | nice!nano compatible (18×33 mm), socketed, chip up on both halves. No solder jumpers any more |
+| Electronics strip | At the rear, behind the keys (`pcb-v15`). From the inner edge the strip holds the port circuit and switches, the battery, antenna clearance and the controller |
+| Battery | About 1000 mAh per half: two protected 602045 cells in parallel. Fallback: one 801860 |
+| Wireless | BLE between the halves and to the hosts, 3 profiles |
+| Charging in v1 | USB-C with a magnetic adapter. Joined halves charge together: the batteries are linked through a fuse and 4.7 ohm on each half |
+| Port | One, at the inner edge: `B+ GND SDA SCL GND B+`. It joins the halves and takes I2C expansion boards. Only the left half has I2C, so expansion boards work with that half |
+| Indicators | Caps, Num and keyboard language, 0805, on the right half only, at the inner edge. Each has its own controller line |
+| License | CC BY-NC-ND 4.0 for now: building for yourself is allowed, selling is not. Pull requests are not accepted. A move to MIT is under discussion |
+| Encoder | Only as an expansion module |
 
-Матрица 6×7 занимает 13 GPIO, порт 2 (I2C). На левой половине INT, DET и BT заняты ползунком каналов Bluetooth.
+On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetooth channel slider 2 (INT and DET; the third position closes neither line). On the right half the 6×9 matrix takes 15 and the indicators 3. Neither half has free pins left at the edges of the controller.
 
-## Этап 0. Подготовка
-- [x] Установить KiCad
-- [ ] Напечатать раскладку 1:1 на бумаге и проверить шаг 18×18 мм руками
-- [ ] Заказать детали с долгой доставкой (контроллеры, батареи)
+## Stage 0. Preparation
+- [x] Install KiCad
+- [ ] Print the [layout](layout.html) 1:1 on paper and try the 19×19 mm pitch by hand
+- [ ] Order the parts with long delivery times (controllers, batteries)
 
-**Готово, когда** шаг и раскладка устраивают.
+**Done when** the pitch and the layout feel right.
 
-## Этап 1. Плата
-- [x] Посадочные места: двусторонний Choc v1, контроллер, диод, выключатель, батарея
-- [x] Схема: матрица, питание, порт расширения
-- [x] Размещение и трассировка, зона без меди под антенной
-- [ ] На купленном контроллере прозвонить RAW: он должен идти на B+, а **не на 5 В USB**. Иначе USB подаст 5 В прямо на батарею
-- [ ] На нём же измерить отступ гребёнки от края (в модели 3,8 мм) и положение антенны
-- [x] ERC и DRC без ошибок (v0.10)
-- [ ] Купить пару магнитных разъёмов и сверить их размеры с местом на плате
-- [ ] Распечатать `hardware/build/print-1to1.pdf` в масштабе 100% и приложить реальные детали
-- [ ] Вставить стабилизатор 2u и свич в распечатанную на 3D-принтере или вырезанную пластину. Размеры вырезов взяты из открытой библиотеки, на детали не проверены
-- [ ] Проверить, что проволока стабилизатора ходит свободно, а вырезы в плате совпадают с его ножками
-- [ ] Gerber и заказ: плата, пластина левая, пластина правая
+## Stage 1. Board
+- [x] Footprints: Choc v1, controller, diode, power switch, battery
+- [x] Schematic: matrix, power, expansion port
+- [x] Placement and routing, copper-free zone under the antenna
+- [ ] Check RAW on the purchased controller with a multimeter: it must go to B+, **not to 5 V from USB**. Otherwise USB puts 5 V straight on the battery
+- [ ] On the same controller, measure the distance from the pin row to the edge (3.8 mm in the model) and the antenna position
+- [x] ERC and DRC without errors (v0.15)
+- [ ] Buy a pair of magnetic connectors and compare their dimensions with the place on the board
+- [ ] Print `hardware/build/print-1to1-v15.pdf` on A4 at 100% (both halves on one sheet, printer margins may cut the edge) and lay the real parts on it
+- [ ] Fit a 2u stabilizer and a switch into a 3D-printed or cut plate. The opening sizes come from an open library and have not been checked on a real part
+- [ ] Check that the stabilizer wire moves freely and that the board openings match its feet
+- [ ] Ask the manufacturer whether two different boards on one panel and the tabs cost extra
+- [ ] Gerber files and order: board panel and plate panel
 
-**Готово, когда** бумажный макет совпал с реальными деталями. До этого плату не заказывать.
+**Done when** the paper template matches the real parts. Do not order the board before that.
 
-## Этап 2. Сборка
-- [ ] Запаять 8 перемычек только на стороне, которая смотрит вверх, и прозвонить: VCC и RST не замкнуты на GND
-- [ ] Собрать одну половину, проверить по USB без батареи
-- [ ] Проверить полярность и подключить батарею
-- [ ] Перед первым соединением половин зарядить обе батареи и измерить ток между ними
-- [ ] Собрать вторую половину
+## Stage 2. Assembly
+- [ ] Break the panels apart at the tabs and file the edge
+- [ ] Before fitting the controller, check that VCC, RST and B+ are not shorted to GND
+- [ ] Assemble one half and test it over USB without a battery
+- [ ] With two cells per half: charge both fully and check that their voltages differ by less than 0.05 V before joining them
+- [ ] Check the polarity and connect the battery
+- [ ] Measure the charging current. If the controller charges at 100 mA, a full charge of 1000 mAh takes over 10 hours
+- [ ] Before joining the halves for the first time, charge both batteries and measure the current between them
+- [ ] Assemble the second half
 
-**Готово, когда** работают все 79 клавиш.
+**Done when** all 92 keys work.
 
-## Этап 3. Прошивка
-- [ ] Отдельная раскладка выводов для правой половины (таблица в `hardware/pcb/README.md`)
-- [ ] Конфигурация ZMK, сборка в GitHub Actions
-- [ ] Раскладка, слои, 3 профиля BT, Enter и Backspace для правой руки через слой
-- [ ] Измерить время работы от батареи
+## Stage 3. Firmware
+- [ ] Separate pin mapping for the right half (table in `hardware/pcb-v15/README.md`)
+- [ ] ZMK configuration, built in GitHub Actions
+- [ ] Keymap, layers, 3 Bluetooth profiles
+- [ ] A small module of our own for the slider: it reads INT and DET; 01, 10 and 11 select channels 1, 2 and 3 (described in `firmware/README.md`)
+- [ ] Indicators: the host sends Caps and Num itself, and `CONFIG_ZMK_SPLIT_PERIPHERAL_HID_INDICATORS` passes them to the right half. The host does not report the keyboard language, and ZMK does not pass layers to the right half: this needs our own code
+- [ ] Measure the battery life
 
-**Готово, когда** клавиатурой можно пользоваться неделю.
+**Done when** the keyboard has been usable for a week.
 
-## Этап 4. Корпус и магниты
-- [ ] Измерить реальную толщину сборки
-- [ ] Корпус FDM, затем MJF PA12
-- [ ] Магниты и штифты на внутреннем торце, магниты на дне
+## Stage 4. Case and magnets
+- [ ] Measure the real thickness of the assembly
+- [ ] FDM case, then MJF PA12
+- [ ] Magnets and pins on the inner side, magnets on the bottom
 
-## Этап 5. Плата v2
-- [ ] Дополнительные порты для плат расширения по внешним краям, возможно со своим микроконтроллером
-- [ ] ESD-защита на портах
-- [ ] Модуль с энкодером: свой стабилизатор 3,3 В, опрос по I2C
+## Stage 5. Board v2
+- [ ] More ports for expansion boards at the outer edges, possibly with a microcontroller of their own
+- [ ] ESD protection on the ports
+- [ ] Common to all modules: the input is battery voltage; the 3.3 V regulator and the protection are on the module itself
+- [ ] The port is wired ahead of the power switch, so a module stays powered when the keyboard is off. It needs a regulator with an enable input, driven for example by the I2C lines: their pull-ups are powered by the controller
+- [ ] Extra battery module: a protected cell, its own 0.35 A fuse and 4.7 ohm 1 W resistor. If it sits between the halves, it needs connectors on both sides and all 6 lines passed through. The user should not have to watch battery voltages, so the module has a power controller. With a large voltage difference or a deeply discharged cell it lets only a small current through, and it connects directly once the voltages are close. Choose the circuit and the chip before laying out the module
+- [ ] Wide scroll wheel module: a roller with a magnet and an AS5600 sensor on I2C
+- [ ] Trackpad module, Azoteq TPS65 on I2C. The existing ZMK driver also needs the RDY signal, which the port lacks. Decide before layout: change the driver to polling, put a microcontroller on the module, or add a line to the port
 
-## Риски
+## Risks
 
-| Риск | Что делаем |
+| Risk | What we do |
 |---|---|
-| Ошибка в двустороннем посадочном месте | Бумажный макет 1:1 и проверка по деталям |
-| Перемычки запаяны не на той стороне или на обеих | Надпись на плате, прозвонка до установки контроллера |
-| Перепутана полярность батареи | Маркировка на обеих сторонах, проверка мультиметром |
-| Контроллер-клон отличается от оригинала | Сверить выводы и зарядник по полученной плате |
-| Стабилизатор не подходит к вырезам | Проверка на пробной пластине до заказа |
-| Слабая антенна | Зона без меди, магниты и батарея в стороне |
+| Wrong footprint | 1:1 paper template, checked against the parts |
+| Parts soldered on the wrong side | THIS SIDE UP is printed on each half |
+| Edge or track damaged when breaking the panel | Copper stays at least 1.1 mm away from the tabs; break before soldering |
+| Battery polarity reversed | Polarity marked on the board, checked with a multimeter |
+| The controller clone differs from the original | Check the pins and the charger on the board that arrives |
+| The stabilizer does not fit the openings | Try it in a test plate before ordering |
+| Weak antenna | Copper-free zone; magnets and battery kept away |

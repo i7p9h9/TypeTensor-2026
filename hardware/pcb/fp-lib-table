@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "SplitOrtho")(type "KiCad")(uri "${KIPRJMOD}/../lib/SplitOrtho.pretty")(options "")(descr ""))
-)

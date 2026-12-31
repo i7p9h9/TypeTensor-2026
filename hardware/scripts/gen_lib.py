@@ -63,6 +63,10 @@ slot = lambda y: '(pad "" np_thru_hole oval (at 0 %g) (size 1.9 3.9) (drill oval
 footprint("Choc_V1_Tall_2u", "Choc v1 2u vertical, front side only, plate-mount stabilizer", "through_hole",
     [hole(0, 0, 3.4), slot(-4.5), slot(4.5), th("1", 5.9, 0, 2, 1.2), th("2", 3.8, 5, 2, 1.2),
      rect(-6.9, -6.9, 6.9, 6.9, "F.Fab", .1), rect(-8.25, -17.75, 8.25, 17.75, "Dwgs.User", .1)], (0, -3))
+# The same for both halves: the second pin has a pad for either side.
+footprint("Choc_V1_Tall_2u_Reversible", "Choc v1 2u vertical, either side, plate-mount stabilizer", "through_hole",
+    [hole(0, 0, 3.4), slot(-4.5), slot(4.5), th("1", 5.9, 0, 2, 1.2), th("2", 3.8, 5, 2, 1.2), th("2", 3.8, -5, 2, 1.2),
+     *[rect(-6.9, -6.9, 6.9, 6.9, s + ".Fab", .1) for s in "FB"], rect(-8.25, -17.75, 8.25, 17.75, "Dwgs.User", .1)], (0, -3))
 
 # Pro Micro outline 18x33. Header offset from the board end must be checked on a real part.
 FIRST, L, W = 3.8, 33.0, 18.0
@@ -122,5 +126,15 @@ tact = [th("1", -3.25, 0, 1.7, 1.0), th("2", 3.25, 0, 1.7, 1.0)]
 for s in "FB": tact += [rect(-3, -1.75, 3, 1.75, s + ".Fab", .1), rect(-4.2, -1.85, 4.2, 1.85, s + ".CrtYd", .05)]
 footprint("Tact_3x6_2pin", "Tact switch 3 x 6 mm, two legs, 6.5 mm pitch", "through_hole", tact)
 
+# --- since v0.14: every half is its own board, so the parts sit on one side only. For the right half they are flipped as usual.
+# The switch covers 1u and 2u, upright and turned; its courtyard is on the switch side.
+footprint("Choc_V1", "Kailh Choc v1 PG1350, soldered", "through_hole",
+    [hole(0, 0, 3.4), hole(-5.5, 0, 1.9), hole(5.5, 0, 1.9), th("1", 0, 5.9, 2, 1.2), th("2", -5, 3.8, 2, 1.2),
+     rect(-6.9, -6.9, 6.9, 6.9, "F.Fab", .1), rect(-6.9, -6.9, 6.9, 6.9, "F.CrtYd", .05)], (0, -3))
+footprint("nice_nano_Single", "nice!nano or compatible, chip up. Courtyard covers the pin rows only", "through_hole",
+    [e for e in nano if '"B.' not in e and "SOLDER ALL" not in e and "THIS SIDE" not in e], (0, 18))
+footprint("MSK12C02", "Shouhan MSK12C02 slide switch", "smd", [e for e in sw if '"B.' not in e])
+# Row of holes on a break-off tab, 5 mm wide.
+footprint("MouseBites_5mm", "Break-off tab: six 0.5 mm holes", "exclude_from_pos_files exclude_from_bom", [hole(-2 + .8*i, 0, .5) for i in range(6)])
 open(SYM_LIB, "w").write('(kicad_symbol_lib (version 20241209) (generator "gen_lib")\n' + nano_symbol() + '\n)\n')
 print("library written")

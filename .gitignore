@@ -11,3 +11,5 @@ _autosave-*
 build/
 hardware/fab/
 __pycache__/
+# Private notes: orders, prices paid
+*.local.md

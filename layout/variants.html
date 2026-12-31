@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeTensor-2026: key layout</title>
+<style>
+:root { --u: min(.285vw, 5px); --ink: #1d2f38; --line: #7d959b; --teal: #1f6e67 }
+* { box-sizing: border-box }
+body { margin: 0; padding: 28px 2vw; background: #fff; color: var(--ink); font-family: Arial, Helvetica, sans-serif }
+h1 { margin: 0 0 6px; font-size: 26px } p { margin: 0 0 26px; color: #52666d }
+main { display: flex; justify-content: center; gap: calc(var(--u)*9) }
+h2 { margin: 0 0 10px; font-size: 16px; color: var(--teal) } h2 span { color: #52666d; font-weight: normal }
+.half { position: relative; width: calc(var(--u)*var(--cols)*19); height: calc(var(--u)*114) }
+.key { position: absolute; left: calc(var(--u)*var(--x)); top: calc(var(--u)*var(--y)); width: calc(var(--u)*var(--w)); height: calc(var(--u)*var(--h));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: calc(var(--u)*1.8); background: #fff }
+.key b { font-size: calc(var(--u)*5) } .key small { font-size: calc(var(--u)*3.4); color: #52666d }
+.fn { background: #f0f2f4 } .fn b { font-size: calc(var(--u)*3.6); font-weight: normal }
+.home { background: #ebf5f3 } .bump { background: #cdeae5; border-color: var(--teal) }
+.new { background: #ffe3b3; border-color: #b36b00 } .idea { background: #fff6e4; border: 2px dashed #b36b00 }
+.variant { margin: 0 0 56px } .variant h1 { font-size: 21px } .variant p { max-width: 900px; margin-bottom: 16px }
+.bump::after { content: ""; position: absolute; bottom: 13%; width: 24%; border-bottom: 2px solid var(--teal) }
+@media (max-width: 760px) { :root { --u: .55vw } main { flex-direction: column; align-items: center; gap: 28px } }
+@media print {
+  @page { size: A4 landscape; margin: 12mm } :root { --u: 1mm } body { padding: 0 } h1, p { display: none } main { display: block }
+  section { break-inside: avoid } section + section { break-before: page } .key { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+</style></head><body>
+<h1>Layout variants</h1><p>Orange marks what differs from variant 1; dashed keys are suggestions for the free places.</p>
+<div class="variant"><h1>1. Starting point</h1><p>The starting point: 8 columns on each half. The wide Alt on the left half is in all variants. 88 keys, 8 of them 2u.</p>
+<main>
+<section><h2>Left half <span>43 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Ins</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>Esc</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F1</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F2</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F3</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F4</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F5</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>~</small><b>`</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>!</small><b>1</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>@</small><b>2</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>#</small><b>3</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>$</small><b>4</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>%</small><b>5</b></div>
+<div class="key fn" style="--x:133.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key fn" style="--x:0.75;--y:39.25;--w:17.5;--h:16.5"><b>PgUp</b></div>
+<div class="key fn" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Tab</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>Q</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>W</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>E</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>R</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><b>T</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:16.5"><b>PgDn</b></div>
+<div class="key fn" style="--x:19.75;--y:58.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key home" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>A</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>S</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>D</b></div>
+<div class="key home bump" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><b>F</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><b>G</b></div>
+<div class="key fn" style="--x:133.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key fn" style="--x:0.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>Z</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><b>X</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><b>C</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><b>V</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>B</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:17.5;--h:16.5"><b>Menu</b></div>
+<div class="key fn" style="--x:19.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Win</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:114.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+</div></section>
+<section><h2>Right half <span>45 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>F6</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F7</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F8</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F9</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F10</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F11</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>F12</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>^</small><b>6</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>&amp;</small><b>7</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>*</small><b>8</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>(</small><b>9</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>)</small><b>0</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>_</small><b>-</b></div>
+<div class="key" style="--x:133.75;--y:20.25;--w:17.5;--h:16.5"><small>+</small><b>=</b></div>
+<div class="key" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Y</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>U</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>I</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>O</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>P</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><small>{</small><b>[</b></div>
+<div class="key" style="--x:133.75;--y:39.25;--w:17.5;--h:16.5"><small>}</small><b>]</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key" style="--x:19.75;--y:58.25;--w:17.5;--h:16.5"><b>H</b></div>
+<div class="key home bump" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>J</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>K</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>L</b></div>
+<div class="key home" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><small>:</small><b>;</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><small>&quot;</small><b>&#x27;</b></div>
+<div class="key" style="--x:133.75;--y:58.25;--w:17.5;--h:16.5"><small>|</small><b>\</b></div>
+<div class="key" style="--x:19.75;--y:77.25;--w:17.5;--h:16.5"><b>N</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>M</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><small>&lt;</small><b>,</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><small>&gt;</small><b>.</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><small>?</small><b>/</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>↑</b></div>
+<div class="key fn" style="--x:133.75;--y:77.25;--w:17.5;--h:16.5"><b>Shift</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key" style="--x:95.75;--y:96.25;--w:17.5;--h:16.5"><b>←</b></div>
+<div class="key" style="--x:114.75;--y:96.25;--w:17.5;--h:16.5"><b>↓</b></div>
+<div class="key" style="--x:133.75;--y:96.25;--w:17.5;--h:16.5"><b>→</b></div>
+</div></section>
+</main>
+</div>
+<div class="variant"><h1>2. Tall Shift on the right half</h1><p>One tall Shift on the right half in place of \ and Shift. There is no separate \ | key any more; it has to move to the Fn layer. 87 keys, 9 of them 2u.</p>
+<main>
+<section><h2>Left half <span>43 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Ins</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>Esc</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F1</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F2</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F3</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F4</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F5</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>~</small><b>`</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>!</small><b>1</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>@</small><b>2</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>#</small><b>3</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>$</small><b>4</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>%</small><b>5</b></div>
+<div class="key fn" style="--x:133.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key fn" style="--x:0.75;--y:39.25;--w:17.5;--h:16.5"><b>PgUp</b></div>
+<div class="key fn" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Tab</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>Q</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>W</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>E</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>R</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><b>T</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:16.5"><b>PgDn</b></div>
+<div class="key fn" style="--x:19.75;--y:58.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key home" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>A</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>S</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>D</b></div>
+<div class="key home bump" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><b>F</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><b>G</b></div>
+<div class="key fn" style="--x:133.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key fn" style="--x:0.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>Z</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><b>X</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><b>C</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><b>V</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>B</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:17.5;--h:16.5"><b>Menu</b></div>
+<div class="key fn" style="--x:19.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Win</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:114.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+</div></section>
+<section><h2>Right half <span>44 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>F6</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F7</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F8</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F9</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F10</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F11</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>F12</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>^</small><b>6</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>&amp;</small><b>7</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>*</small><b>8</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>(</small><b>9</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>)</small><b>0</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>_</small><b>-</b></div>
+<div class="key" style="--x:133.75;--y:20.25;--w:17.5;--h:16.5"><small>+</small><b>=</b></div>
+<div class="key" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Y</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>U</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>I</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>O</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>P</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><small>{</small><b>[</b></div>
+<div class="key" style="--x:133.75;--y:39.25;--w:17.5;--h:16.5"><small>}</small><b>]</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key" style="--x:19.75;--y:58.25;--w:17.5;--h:16.5"><b>H</b></div>
+<div class="key home bump" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>J</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>K</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>L</b></div>
+<div class="key home" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><small>:</small><b>;</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><small>&quot;</small><b>&#x27;</b></div>
+<div class="key fn new" style="--x:133.75;--y:58.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key" style="--x:19.75;--y:77.25;--w:17.5;--h:16.5"><b>N</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>M</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><small>&lt;</small><b>,</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><small>&gt;</small><b>.</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><small>?</small><b>/</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>↑</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key" style="--x:95.75;--y:96.25;--w:17.5;--h:16.5"><b>←</b></div>
+<div class="key" style="--x:114.75;--y:96.25;--w:17.5;--h:16.5"><b>↓</b></div>
+<div class="key" style="--x:133.75;--y:96.25;--w:17.5;--h:16.5"><b>→</b></div>
+</div></section>
+</main>
+</div>
+<div class="variant"><h1>3a. Ninth column, Ctrl in place of the up arrow</h1><p>Nine columns on the right half. The tall Shift is in the new column, one row higher. Ctrl takes the old place of the up arrow, so Home ends up left of ←. 92 keys, 10 of them 2u.</p>
+<main>
+<section><h2>Left half <span>43 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Ins</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>Esc</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F1</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F2</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F3</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F4</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F5</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>~</small><b>`</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>!</small><b>1</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>@</small><b>2</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>#</small><b>3</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>$</small><b>4</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>%</small><b>5</b></div>
+<div class="key fn" style="--x:133.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key fn" style="--x:0.75;--y:39.25;--w:17.5;--h:16.5"><b>PgUp</b></div>
+<div class="key fn" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Tab</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>Q</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>W</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>E</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>R</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><b>T</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:16.5"><b>PgDn</b></div>
+<div class="key fn" style="--x:19.75;--y:58.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key home" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>A</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>S</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>D</b></div>
+<div class="key home bump" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><b>F</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><b>G</b></div>
+<div class="key fn" style="--x:133.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key fn" style="--x:0.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>Z</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><b>X</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><b>C</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><b>V</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>B</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:17.5;--h:16.5"><b>Menu</b></div>
+<div class="key fn" style="--x:19.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Win</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:114.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+</div></section>
+<section><h2>Right half <span>49 keys</span></h2>
+<div class="half" style="--cols:9">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>F6</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F7</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F8</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F9</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F10</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F11</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>F12</b></div>
+<div class="key fn idea" style="--x:152.75;--y:1.25;--w:17.5;--h:16.5"><b>PrtSc</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>^</small><b>6</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>&amp;</small><b>7</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>*</small><b>8</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>(</small><b>9</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>)</small><b>0</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>_</small><b>-</b></div>
+<div class="key" style="--x:133.75;--y:20.25;--w:17.5;--h:16.5"><small>+</small><b>=</b></div>
+<div class="key fn idea" style="--x:152.75;--y:20.25;--w:17.5;--h:16.5"><b>Caps</b></div>
+<div class="key" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Y</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>U</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>I</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>O</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>P</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><small>{</small><b>[</b></div>
+<div class="key" style="--x:133.75;--y:39.25;--w:17.5;--h:16.5"><small>}</small><b>]</b></div>
+<div class="key fn new" style="--x:152.75;--y:39.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key" style="--x:19.75;--y:58.25;--w:17.5;--h:16.5"><b>H</b></div>
+<div class="key home bump" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>J</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>K</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>L</b></div>
+<div class="key home" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><small>:</small><b>;</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><small>&quot;</small><b>&#x27;</b></div>
+<div class="key" style="--x:133.75;--y:58.25;--w:17.5;--h:16.5"><small>|</small><b>\</b></div>
+<div class="key" style="--x:19.75;--y:77.25;--w:17.5;--h:16.5"><b>N</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>M</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><small>&lt;</small><b>,</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><small>&gt;</small><b>.</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><small>?</small><b>/</b></div>
+<div class="key fn new" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key new" style="--x:133.75;--y:77.25;--w:17.5;--h:16.5"><b>↑</b></div>
+<div class="key fn new" style="--x:152.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+<div class="key fn new" style="--x:38.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn idea" style="--x:76.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn new" style="--x:95.75;--y:96.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key new" style="--x:114.75;--y:96.25;--w:17.5;--h:16.5"><b>←</b></div>
+<div class="key new" style="--x:133.75;--y:96.25;--w:17.5;--h:16.5"><b>↓</b></div>
+<div class="key new" style="--x:152.75;--y:96.25;--w:17.5;--h:16.5"><b>→</b></div>
+</div></section>
+</main>
+</div>
+<div class="variant"><h1>3b. Ninth column, Home and End beside the up arrow</h1><p><b>Chosen for the board.</b> The same, but Home and End are on both sides of the up arrow, and Ctrl moved to the bottom row. 92 keys, 10 of them 2u.</p>
+<main>
+<section><h2>Left half <span>43 keys</span></h2>
+<div class="half" style="--cols:8">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Ins</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>Esc</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F1</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F2</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F3</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F4</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F5</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>~</small><b>`</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>!</small><b>1</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>@</small><b>2</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>#</small><b>3</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>$</small><b>4</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>%</small><b>5</b></div>
+<div class="key fn" style="--x:133.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key fn" style="--x:0.75;--y:39.25;--w:17.5;--h:16.5"><b>PgUp</b></div>
+<div class="key fn" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Tab</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>Q</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>W</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>E</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>R</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><b>T</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:16.5"><b>PgDn</b></div>
+<div class="key fn" style="--x:19.75;--y:58.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key home" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>A</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>S</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>D</b></div>
+<div class="key home bump" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><b>F</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><b>G</b></div>
+<div class="key fn" style="--x:133.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key fn" style="--x:0.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>Z</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><b>X</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><b>C</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><b>V</b></div>
+<div class="key" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>B</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:17.5;--h:16.5"><b>Menu</b></div>
+<div class="key fn" style="--x:19.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key fn" style="--x:38.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn" style="--x:57.75;--y:96.25;--w:17.5;--h:16.5"><b>Win</b></div>
+<div class="key fn" style="--x:76.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn" style="--x:114.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+</div></section>
+<section><h2>Right half <span>49 keys</span></h2>
+<div class="half" style="--cols:9">
+<div class="key fn" style="--x:0.75;--y:1.25;--w:17.5;--h:16.5"><b>Del</b></div>
+<div class="key fn" style="--x:19.75;--y:1.25;--w:17.5;--h:16.5"><b>F6</b></div>
+<div class="key fn" style="--x:38.75;--y:1.25;--w:17.5;--h:16.5"><b>F7</b></div>
+<div class="key fn" style="--x:57.75;--y:1.25;--w:17.5;--h:16.5"><b>F8</b></div>
+<div class="key fn" style="--x:76.75;--y:1.25;--w:17.5;--h:16.5"><b>F9</b></div>
+<div class="key fn" style="--x:95.75;--y:1.25;--w:17.5;--h:16.5"><b>F10</b></div>
+<div class="key fn" style="--x:114.75;--y:1.25;--w:17.5;--h:16.5"><b>F11</b></div>
+<div class="key fn" style="--x:133.75;--y:1.25;--w:17.5;--h:16.5"><b>F12</b></div>
+<div class="key fn idea" style="--x:152.75;--y:1.25;--w:17.5;--h:16.5"><b>PrtSc</b></div>
+<div class="key fn" style="--x:0.75;--y:20.25;--w:17.5;--h:35.5"><b>Bksp</b></div>
+<div class="key" style="--x:19.75;--y:20.25;--w:17.5;--h:16.5"><small>^</small><b>6</b></div>
+<div class="key" style="--x:38.75;--y:20.25;--w:17.5;--h:16.5"><small>&amp;</small><b>7</b></div>
+<div class="key" style="--x:57.75;--y:20.25;--w:17.5;--h:16.5"><small>*</small><b>8</b></div>
+<div class="key" style="--x:76.75;--y:20.25;--w:17.5;--h:16.5"><small>(</small><b>9</b></div>
+<div class="key" style="--x:95.75;--y:20.25;--w:17.5;--h:16.5"><small>)</small><b>0</b></div>
+<div class="key" style="--x:114.75;--y:20.25;--w:17.5;--h:16.5"><small>_</small><b>-</b></div>
+<div class="key" style="--x:133.75;--y:20.25;--w:17.5;--h:16.5"><small>+</small><b>=</b></div>
+<div class="key fn idea" style="--x:152.75;--y:20.25;--w:17.5;--h:16.5"><b>Caps</b></div>
+<div class="key" style="--x:19.75;--y:39.25;--w:17.5;--h:16.5"><b>Y</b></div>
+<div class="key" style="--x:38.75;--y:39.25;--w:17.5;--h:16.5"><b>U</b></div>
+<div class="key" style="--x:57.75;--y:39.25;--w:17.5;--h:16.5"><b>I</b></div>
+<div class="key" style="--x:76.75;--y:39.25;--w:17.5;--h:16.5"><b>O</b></div>
+<div class="key" style="--x:95.75;--y:39.25;--w:17.5;--h:16.5"><b>P</b></div>
+<div class="key" style="--x:114.75;--y:39.25;--w:17.5;--h:16.5"><small>{</small><b>[</b></div>
+<div class="key" style="--x:133.75;--y:39.25;--w:17.5;--h:16.5"><small>}</small><b>]</b></div>
+<div class="key fn new" style="--x:152.75;--y:39.25;--w:17.5;--h:35.5"><b>Shift</b></div>
+<div class="key fn" style="--x:0.75;--y:58.25;--w:17.5;--h:35.5"><b>Enter</b></div>
+<div class="key" style="--x:19.75;--y:58.25;--w:17.5;--h:16.5"><b>H</b></div>
+<div class="key home bump" style="--x:38.75;--y:58.25;--w:17.5;--h:16.5"><b>J</b></div>
+<div class="key home" style="--x:57.75;--y:58.25;--w:17.5;--h:16.5"><b>K</b></div>
+<div class="key home" style="--x:76.75;--y:58.25;--w:17.5;--h:16.5"><b>L</b></div>
+<div class="key home" style="--x:95.75;--y:58.25;--w:17.5;--h:16.5"><small>:</small><b>;</b></div>
+<div class="key" style="--x:114.75;--y:58.25;--w:17.5;--h:16.5"><small>&quot;</small><b>&#x27;</b></div>
+<div class="key" style="--x:133.75;--y:58.25;--w:17.5;--h:16.5"><small>|</small><b>\</b></div>
+<div class="key" style="--x:19.75;--y:77.25;--w:17.5;--h:16.5"><b>N</b></div>
+<div class="key" style="--x:38.75;--y:77.25;--w:17.5;--h:16.5"><b>M</b></div>
+<div class="key" style="--x:57.75;--y:77.25;--w:17.5;--h:16.5"><small>&lt;</small><b>,</b></div>
+<div class="key" style="--x:76.75;--y:77.25;--w:17.5;--h:16.5"><small>&gt;</small><b>.</b></div>
+<div class="key" style="--x:95.75;--y:77.25;--w:17.5;--h:16.5"><small>?</small><b>/</b></div>
+<div class="key fn new" style="--x:114.75;--y:77.25;--w:17.5;--h:16.5"><b>Home</b></div>
+<div class="key new" style="--x:133.75;--y:77.25;--w:17.5;--h:16.5"><b>↑</b></div>
+<div class="key fn new" style="--x:152.75;--y:77.25;--w:17.5;--h:16.5"><b>End</b></div>
+<div class="key fn" style="--x:0.75;--y:96.25;--w:36.5;--h:16.5"><b>Space</b></div>
+<div class="key fn new" style="--x:38.75;--y:96.25;--w:36.5;--h:16.5"><b>Alt</b></div>
+<div class="key fn idea" style="--x:76.75;--y:96.25;--w:17.5;--h:16.5"><b>Fn</b></div>
+<div class="key fn new" style="--x:95.75;--y:96.25;--w:17.5;--h:16.5"><b>Ctrl</b></div>
+<div class="key new" style="--x:114.75;--y:96.25;--w:17.5;--h:16.5"><b>←</b></div>
+<div class="key new" style="--x:133.75;--y:96.25;--w:17.5;--h:16.5"><b>↓</b></div>
+<div class="key new" style="--x:152.75;--y:96.25;--w:17.5;--h:16.5"><b>→</b></div>
+</div></section>
+</main>
+</div>
+</body></html>

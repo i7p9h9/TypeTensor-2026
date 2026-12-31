@@ -1,70 +1,101 @@
-# Список покупок: прототип без корпуса
+# Parts list: one keyboard without a case
 
-Цены и наличие проверены 25.12.2026, если не указано «оценка». Количество рассчитано на обе половины. Итого **около €249** без инструментов.
+Quantities cover both halves of the v0.15 board (92 keys). Prices are a guide from December 2026, in euros, from shops that deliver in the EU. Everything comes to **about €305** with the boards, but without tools, battery shipping and the magnetic USB-C adapter. **The design has not been built yet:** see the checks in [plan.md](plan.md) before buying.
 
-## 1. keycapsss, заказать сейчас
+## 1. Switches, keycaps, sockets
 
-| ☐ | Товар | Кол-во в корзине | Цена | Сумма |
-|---|---|---|---|---|
-| ☐ | Kailh Choc v1, 10 шт.: [Brown](https://keycapsss.com/Kailh-Low-Profile-Choc-Switches-V1/KC10034-BR) | 9 | €6,90 | €62,10 |
-| ☐ | MBK 1u, 10 шт.: [чёрные](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-1U-BK) | 8 | €4,50 | €36,00 |
-| ☐ | MBK 1u Homing, 2 шт.: [чёрные](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-1U-H-BK) | 1 | €1,20 | €1,20 |
-| ☐ | MBK 2u, 1 шт.: [чёрные](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-2U-BK) | 5 | €1,20 | €6,00 |
-| ☐ | [Стабилизаторы Kailh Choc, 8×2u и 1×6.25u](https://keycapsss.com/keyboard-parts/parts/163/kailh-choc-stabilizer-2u-6.25u-plate-mount-1350) | 1 | €10,90 | €10,90 |
-| ☐ | [Выключатель MSK12C02, 2 шт.](https://keycapsss.com/keyboard-parts/parts/259/slide-switch-smd-msk12c02-2pcs) | 1 | €1,50 | €1,50 |
-| ☐ | [Панельки 2,54 мм, высота 7 мм, ряд на 40 контактов](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-7mm) | 2 | €3,40 | €6,80 |
-| ☐ | [Штыри 2×12 под контроллер](https://keycapsss.com/keyboard-parts/parts/142/pin-header-2x12-pins-1x-5-pins) | 2 | €1,90 | €3,80 |
-| | **Итого, доставка от €100 бесплатно** | | | **€128,30** |
-
-- Нужно 79 свичей и 74 кейкапа 1u вместе с Homing, остальное про запас.
-- Выбраны Brown: тактильные, 50 г. Чёрных 2u на складе меньше 10 штук.
-- Штыри не нужны, если они идут в комплекте с контроллером.
-- Панельки 7 мм подходят для первого образца. Для тонкого корпуса есть [низкие, 3 мм](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-3mm), но в них обычные квадратные штыри не входят.
-- Бесплатно едет DE Paket или Int. Warenpost. Заявленный срок по ЕС 4-7 рабочих дней, ближайшая отправка 28.12.2026.
-
-## 2. Amazon.es, заказать сейчас
-
-| ☐ | Товар | Кол-во | Сумма |
+| Part | Needed | Buy | Price |
 |---|---|---|---|
-| ☐ | [SuperMini nRF52840, набор 2 шт.](https://www.amazon.es/Placa-Desarrollo-NRF52840-Compatible-Bluetooth/dp/B0D2D4RDS8) | 1 | €28,62 |
+| Kailh Choc v1 switches, for example [Brown, 10 pcs](https://keycapsss.com/Kailh-Low-Profile-Choc-Switches-V1/KC10034-BR) | 92 | 10 packs | €69.00 |
+| MBK 1u keycaps, [black, 10 pcs](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-1U-BK) | 80 | 8 packs | €36.00 |
+| MBK 1u Homing keycaps, [black, 2 pcs](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-1U-H-BK) | 2 | 1 pack | €1.20 |
+| MBK 2u keycaps, [black](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-2U-BK) | 10 | 10 | €12.00 |
+| [Kailh Choc stabilizers, set with 8×2u](https://keycapsss.com/keyboard-parts/parts/163/kailh-choc-stabilizer-2u-6.25u-plate-mount-1350) | 10 of 2u | 2 sets | €21.80 |
+| [MSK12C02 power switch, 2 pcs](https://keycapsss.com/keyboard-parts/parts/259/slide-switch-smd-msk12c02-2pcs) | 2 | 1 pack | €1.50 |
+| [Sockets, 2.54 mm, 7 mm high, row of 40 contacts](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-7mm) | 4 rows of 12 | 2 | €6.80 |
+| [2×12 pin headers for the controller](https://keycapsss.com/keyboard-parts/parts/142/pin-header-2x12-pins-1x-5-pins), if not supplied with it | 2 | 2 | €3.80 |
 
-- Цена взята из поиска, на странице не проверена. Посмотрите срок доставки: часть продавцов отправляет из Китая.
-- Запасной вариант: [AliExpress](https://es.aliexpress.com/w/wholesale-supermini-nrf52840.html), от €6,59 за штуку плюс пошлина €3.
-- До подключения к плате прозвоните контроллер мультиметром: RAW должен быть соединён с B+, а не с 5 В от USB.
+- The 7 mm sockets suit a prototype. For a thin case there are [low ones, 3 mm](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-3mm), but ordinary square pins do not fit them.
 
-## 3. После примерки по макету 1:1
+## 2. Controllers
 
-| ☐ | Товар | Кол-во | Сумма (оценка) |
-|---|---|---|---|
-| ☐ | [Li-Po 602045, около 500 мА·ч, **с платой защиты**](https://www.amazon.es/-/en/Battery-602045-Rechargeable-Connector-JST-PHR-02/dp/B0FBD41LP2) | 2 | €16 |
-| ☐ | Диоды 1N4148W, SMD, корпус SOD-123, 100 шт. (нужно 83; ссылку подобрать). Для платы v0.7 подойдут и обычные 1N4148 в DO-35 | 1 | €3 |
-| ☐ | Самовосстанавливающийся предохранитель 1812, ток удержания 0,35 А, от 6 В | 2 + запас | оценка €1 |
-| ☐ | Резистор 2,2 Ом, 1 Вт, 2512 | 2 + запас | оценка €1 |
-| ☐ | Резисторы 0805: 330 Ом и 4,7 кОм | по 2 + запас | оценка €1 |
-| ☐ | Магнитные разъёмы на 6 контактов, угловые, шаг 2,54 мм, части с площадками и со штырьками. Сначала одну пару на пробу | 1 пара | не проверено |
-| ☐ | Магнитный переходник USB-C с передачей данных, 2 переходника и кабель | 1 набор | не проверено |
-| ☐ | Плата, 5 шт. с доставкой: [JLCPCB](https://jlcpcb.com/) или [PCBWay](https://www.pcbway.com/) | 1 | €35 |
-| ☐ | Пластины FR4 1,2 мм, левая и правая, по 5 шт., вместе с платой | 2 заказа | €30 |
-| ☐ | Ползунок SK13D07VG5 (или VG4), 1P3T, угловой, для выбора канала Bluetooth: [LCSC](https://www.lcsc.com/product-detail/Slide-Switches_SHOU-HAN-SK13D07VG5_C393948.html) или AliExpress | 1 + запас | €2 |
-| ☐ | Тактовая кнопка 3×6×4,3 мм, 2 вывода, шаг 6,5 мм, для сопряжения | 1 + запас | €1 |
-| ☐ | Доставка батарей, диодов и переключателей | | €5 |
-
-Полярность разъёма батареи проверьте мультиметром до подключения.
-
-## Инструменты
-
-Цены взяты из поиска, на страницах магазинов не проверены.
-
-| ☐ | Что | Цена |
+| Part | Needed | Price |
 |---|---|---|
-| ☐ | [Паяльная станция 60 Вт, 90-480 °C, 6 жал, подставка](https://www.amazon.es/Estacion-Soldadura-Temperatura-Ajustable-Extra%C3%ADble/dp/B0CWTVHYG1), если нет паяльника с регулировкой | €39,99 |
-| ☐ | [Припой 0,6 мм с канифолью, 100 г, без свинца](https://www.amazon.es/Soldadura-Electronica-Sn99-0-7Cu-Solderding-Bricolaje/dp/B07TJTKLRG) | €13,99 |
-| ☐ | [Жидкий флюс TOWOT на канифоли, no-clean, 30 мл](https://www.amazon.es/Fundente-soldadura-TOWOT-electr%C3%B3nica-anticorrosi%C3%B3n/dp/B0FL219MPW) | €8, оценка |
-| ☐ | Тонкая синтетическая кисточка для флюса, №1-2, любая художественная | €2, оценка |
-| ☐ | [Мультиметр Brymen BM235](https://eleshop.eu/brymen-bm235-multimeter.html), Eleshop (**обязательно**) | около €104 с НДС, доставка в Испанию не проверена |
-| | **Итого** | **около €168** без доставки мультиметра |
-| ☐ | Бокорезы, пинцет, оплётка для выпайки | €20, оценка |
+| [SuperMini nRF52840, set of 2](https://www.amazon.es/Placa-Desarrollo-NRF52840-Compatible-Bluetooth/dp/B0D2D4RDS8), or another nice!nano-compatible board | 2 | €28.62 |
 
-## Если экономить на свичах
+- Also sold on [AliExpress](https://es.aliexpress.com/w/wholesale-supermini-nrf52840.html), from €6.59 each.
+- Check the controller with a multimeter before connecting it to the board: RAW must be connected to B+, not to 5 V from USB.
 
-90 белых свичей на [AliExpress](https://www.aliexpress.com/item/1005005066585322.html) стоят €38,19 плюс пошлина €3 вместо €62,10. Заказ keycapsss тогда опустится ниже €100, и доставка станет платной (от €8,90). Экономия около €12. Срок и точную пошлину AliExpress показывает при оформлении на испанский адрес.
+## 3. Small parts
+
+Prices from [TME](https://www.tme.eu/es/) without VAT, for the quantity in the "Buy" column.
+
+| Part | Part number | Needed | Buy | Price |
+|---|---|---|---|---|
+| Diode 1N4148W, SOD-123 | [1N4148W-AKS](https://www.tme.eu/es/details/1n4148w-aks/diodos-universales-smd/akyga-semi/aks0998/) | 93 | 100 | €3.07 |
+| Resettable fuse 1812, 0.35 A, 30 V | [1812L035/30DR](https://www.tme.eu/es/katalog/?queryPhrase=1812L035%2F30DR) | 2 | 3 | €4.71 |
+| Resistor 4.7 ohm, 1 W, 2512 | [RC2512JK-074R7](https://www.tme.eu/es/katalog/?queryPhrase=RC2512JK-074R7) | 2 | 5 | €1.44 |
+| Resistor 330 ohm, 0805 | [RC0805FR-07330R](https://www.tme.eu/es/katalog/?queryPhrase=RC0805FR-07330R) | 2 | 10 | €0.78 |
+| Resistor 4.7 kohm, 0805 | [ERJ6ENF4701V](https://www.tme.eu/es/katalog/?queryPhrase=ERJ6ENF4701V) | 2 | 10 | €0.17 |
+| Resistor 1.5 kohm, 0805 | [RC0805FR-071K5](https://www.tme.eu/es/katalog/?queryPhrase=RC0805FR-071K5) | 3 | 10 | €0.76 |
+| Red LED, 0805 | [LS-R976](https://www.tme.eu/es/katalog/?queryPhrase=LS-R976) | 1 | 5 | €0.19 |
+| Yellow LED, 0805 | [KP-2012SYC](https://www.tme.eu/es/katalog/?queryPhrase=KP-2012SYC) | 1 | 5 | €0.92 |
+| Green LED, 0805 | [LL-S170UGC-1B](https://www.tme.eu/es/katalog/?queryPhrase=LL-S170UGC-1B) | 1 | 10 | €0.56 |
+
+- `C1` and `C101` (10 µF, 1206) are optional and not listed.
+
+## 4. Batteries
+
+| Part | Needed | Price |
+|---|---|---|
+| [Li-Po 602045, 500 mAh, with protection board](https://soldered.com/products/li-po-battery-500mah-3-7v-602045-jst), two per half in parallel | 4 | €17.00 |
+
+- Use protected cells only.
+- Before joining the two cells of a half, charge both fully and check that their voltages differ by less than 0.05 V.
+- Fallback: one [Li-Po 801860, 1000 mAh](https://es.aliexpress.com/item/1005011774922582.html) per half, 2 in total, €21.98. It is 2 mm thicker, and its protection board is not confirmed: check the listing.
+- The 602045 has a 2 mm JST PH connector, while `J1` and `J2` on the board are pairs of holes 2.54 mm apart. The wires are soldered in: cut them **one at a time** to avoid a short. Check the polarity with a multimeter before soldering.
+
+## 5. Connector, slider, button
+
+| Part | Needed | Price |
+|---|---|---|
+| [Magnetic connector, right angle, 2.54 mm pitch](https://es.aliexpress.com/item/1005010576740270.html), option **C-C2-09 6P Bent**, 1 Set (both parts) | 1 | €3.09 |
+| [SK13D07VG4 slider, 4 mm knob, 20 pcs](https://es.aliexpress.com/item/1005006354452454.html) | 1 | €2.99 |
+| [Push button 3×6×4.3 mm, DIP, 2 pins, 20 pcs](https://es.aliexpress.com/item/1005012993109538.html), option **3x6x4.3H** | 1 | €2.89 |
+
+- The listing has no drawing of the magnetic connector. Order the board only after its pin length, height and overhang have been measured.
+
+## 6. Boards and plates
+
+| Part | Price (estimate) |
+|---|---|
+| Board panel 179×274 mm, both halves, 5 pcs: [JLCPCB](https://jlcpcb.com/) or [PCBWay](https://www.pcbway.com/) | €35, not updated for this size |
+| Plate panel, FR4 1.2 mm, 173×230 mm, both halves, 5 pcs | €30, not updated |
+
+## 7. Optional
+
+- Magnetic USB-C adapters with data, one per half, and a matching cable. [Candidate](https://www.amazon.es/-/en/Magnetic-Adapter-Charging-Replacement-Connector/dp/B0F74R1WF3), not checked. An ordinary cable works too.
+
+## 8. Expansion boards: parts for debugging on wires
+
+Not included in the total.
+
+| Part | Quantity | Price |
+|---|---|---|
+| [Azoteq TPS65 trackpad, 65×49 mm, I2C](https://keycapsss.com/Azoteq-ProxSense-I2C-Touch-Sensor-Module-Capacitive-Trackpad/KC10195-65) | 1 | €12.00 |
+| [Glass for the TPS65, 1.1 mm, black](https://keycapsss.com/Azoteq-ProxSense-I2C-Touch-Sensor-Module-Capacitive-Trackpad/KC10195-65-GLASS) | 1 | €6.90 |
+| [AS5600 angle sensor, I2C, with magnet and pins](https://es.aliexpress.com/item/1005008401280982.html) | 1 | €1.55 |
+| [693ZZ bearings, 3×8×4 mm, 10 pcs](https://es.aliexpress.com/item/1005006412792829.html) | 1 | €1.75 |
+| 3.3 V regulator [MCP1700-3302E/TO](https://www.tme.eu/es/katalog/?queryPhrase=MCP1700-3302E%2FTO) | 1 per module | €0.43 without VAT |
+| 1 µF capacitor, through-hole [FG24X7R1H105KRT06](https://www.tme.eu/es/katalog/?queryPhrase=FG24X7R1H105KRT06) | 2 per regulator | €0.36 without VAT |
+| Fuse, 4.7 ohm resistor and Li-Po cell as in sections 3 and 4, for a battery module | 1 each | |
+| Steel rod 3 mm, 100 mm | 1 | |
+
+- Scroll wheel: a wide 3D-printed roller on the rod with two bearings, a magnet on its end and the AS5600 facing it across a 0.5-3 mm gap. The magnet must be magnetized diametrically, which the listing does not state: the reading must change as it turns.
+- Power: a module takes battery voltage from the port (up to 4.2 V) and makes 3.3 V itself.
+- The trackpad connects with six wires to the pads `RDY RST GND 3V3 SCL SDA`.
+- ZMK drivers (third-party, not tested by us): [IQS5xx](https://github.com/AYM1607/zmk-driver-azoteq-iqs5xx) and [AS5600](https://github.com/adolto/zmk-driver-ams-as5600).
+
+## Tools
+
+A temperature-controlled soldering iron, 0.6 mm solder with rosin, no-clean flux and a small brush, a **multimeter** (required), flush cutters, tweezers and desoldering braid.
