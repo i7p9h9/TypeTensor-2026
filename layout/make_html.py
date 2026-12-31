@@ -1,4 +1,4 @@
-"""Draw layout-kle.json as docs/layout.html and variants/*.json as layout/variants.html: python3 layout/make_html.py
+"""Draw layout-kle.json as docs/layout.html and docs/img/layout.svg, and variants/*.json as layout/variants.html: python3 layout/make_html.py
 
 On screen both halves are side by side; printed at 100 % each half takes its own A4 page at 1:1 (19 mm pitch).
 """
@@ -67,3 +67,31 @@ for path in sorted(glob.glob(os.path.join(HERE, "variants", "*.json"))):
     v = os.path.basename(path)[:-5]; part, count = draw(path, os.path.join(HERE, "variants", "1.json")); one, two = (sum(c[i] for c in count) for i in (0, 1))
     body += '<div class="variant"><h1>%s</h1><p>%s %d keys, %d of them 2u.</p>\n%s</div>\n' % (json.load(open(path, encoding="utf-8"))[0]["name"], NOTES.get(v, ""), one + two, two, part); print(v, count, one, two)
 save("variants.html", body)
+
+def picture(path, gap=8, pad=7):
+    """Both halves side by side as they sit on the desk, for the README. Dimensions in mm, from hardware/scripts/halves/model.py."""
+    W, H, STRIP = (160.05, 179.05), 136, 22; left = (pad, pad + W[0] + gap); total = left[1] + W[1] + pad; bottom = pad + H + 15
+    out = []; add = out.append
+    def rect(x, y, w, h, r, fill, line="none", extra=""): add('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%g" fill="%s" stroke="%s" stroke-width=".35"%s/>' % (x, y, w, h, r, fill, line, extra))
+    def text(s, x, y, size, color="#1d2f38", weight="normal", anchor="middle"): add('<text x="%.2f" y="%.2f" font-size="%g" fill="%s" font-weight="%s" text-anchor="%s">%s</text>' % (x, y + size*.36, size, color, weight, anchor, html.escape(s)))
+    rect(0, 0, total, bottom, 5, "#ffffff")
+    for side in (0, 1):
+        x0 = left[side]; rect(x0, pad, W[side], H, 4, "#dfe6e8", "#7d959b")
+        # electronics strip behind the keys: controller at the outer edge, battery next to it
+        for name, a, z in (("controller", .5, 34), ("battery", 41.2 if side == 0 else 60.2, 134.8 if side == 0 else 153.8)):
+            x = x0 + (a if side == 0 else W[1] - z); rect(x, pad + 2, z - a, 18, 1.5, "none", "#9fb0b5", ' stroke-dasharray="1.4 1"'); text(name, x + (z - a)/2, pad + 11, 4, "#6c8188")
+        inner = x0 + W[0] if side == 0 else x0
+        for y in (12, 112): rect(inner - 3.4 if side == 0 else inner + .4, pad + y, 3, 12, .8, "#d9772b")
+        for i in range(6): add('<circle cx="%.2f" cy="%.2f" r=".85" fill="#b8901f"/>' % (inner + (-2.67 if side == 0 else 2.67), pad + STRIP + 31.72 + 2.54*i))
+    for side, x, y, w, h, k, _ in keys(path):
+        up, _, low = k.partition("\n"); wide = len(up) > 1; home = up in HOME and not wide
+        kx, ky, kw, kh = left[side] + (2.2, 5.85)[side] + x*PITCH + .75, pad + STRIP + y*PITCH + 1.25, w*PITCH - 1.5, h*PITCH - 2.5
+        rect(kx, ky, kw, kh, 1.8, "#cdeae5" if up in ("F", "J") else "#ebf5f3" if home else "#f0f2f4" if wide else "#ffffff", "#7d959b"); cx, cy = kx + kw/2, ky + kh/2
+        if low: text(up, cx, cy - 3.6, 4, "#52666d"); text(low, cx, cy + 2.6, 5.4, weight="bold")
+        else: text(up, cx, cy, 4.3 if wide else 5.8, weight="normal" if wide else "bold")
+    y = pad + H + 7.5; mid = left[1] - gap/2
+    rect(mid - 58, y - 2, 6, 4, .8, "#d9772b"); text("magnets (planned)", mid - 50, y, 4.6, "#52666d", anchor="start")
+    for i in range(3): add('<circle cx="%.2f" cy="%.2f" r="1" fill="#b8901f"/>' % (mid + 8 + 2.6*i, y))
+    text("6-pin port", mid + 17, y, 4.6, "#52666d", anchor="start")
+    open(os.path.join(HERE, "..", "docs", "img", "layout.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %.2f %.2f" width="%d" font-family="Arial, Helvetica, sans-serif">\n<title>TypeTensor-2026 key layout, both halves joined</title>\n%s\n</svg>\n' % (total, bottom, 1400, "\n".join(out)))
+picture(MAIN)

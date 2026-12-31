@@ -2,9 +2,11 @@
 
 A low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 2030.
 
-**Status: the PCB (v0.15) and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
+![Key layout: left and right halves side by side with a gap, magnets and the 6-pin port at the inner edges](docs/img/layout.svg)
 
-![Both halves on one panel, seen from above](docs/img/pcb-top.png)
+Two separate halves that work apart or joined at the inner edges. The magnets are part of the future case; their places in the picture are approximate.
+
+**Status: the PCB (v0.15) and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
 
 - 92 keys, 19 x 19 mm pitch: 8 columns on the left half, 9 on the right one
 - Tall 2u Backspace, Enter and Shift, wide 2u Space and Alt on both halves
@@ -15,10 +17,18 @@ A low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 20
 - Planned: magnets to join the halves and to stack them for transport, magnetic charging
 - The port at the inner edge joins the halves and takes I2C expansion boards
 
+## Board
+
+Both halves are made as one panel, one above the other, and broken apart before assembly.
+
+<img src="docs/img/pcb-top.png" alt="Both halves on one panel, seen from above" width="480">
+
+## Files
+
 | Path | Contents |
 |---|---|
 | `docs/` | Plan, parts list and [key layout](docs/layout.html) to look at or print 1:1 |
-| `layout/` | Key layout source: `layout-kle.json` for Keyboard Layout Editor; `make_html.py` redraws `docs/layout.html`; `variants.html` shows the layouts that were compared |
+| `layout/` | Key layout source: `layout-kle.json` for Keyboard Layout Editor; `make_html.py` redraws `docs/layout.html` and the picture above; `variants.html` shows the layouts that were compared |
 | `hardware/pcb-v15/` | Current board: both halves on one panel, room for about 1000 mAh per half |
 | `hardware/plate-v14/` | Switch plates for the current board, on one panel |
 | `hardware/lib/` | Project symbols and footprints |
