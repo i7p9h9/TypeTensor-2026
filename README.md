@@ -4,7 +4,7 @@ A low-profile, wireless split ortholinear keyboard inspired by the TypeMatrix 20
 
 ![Key layout: left and right halves side by side with a gap, magnets and the 6-pin port at the inner edges](docs/img/layout.svg)
 
-Two separate halves that work apart or joined at the inner edges. The magnets are part of the future case; their places in the picture are approximate.
+Two separate halves that work apart or joined at the inner edges. The magnets are part of the [case](case/README.md), which is still a draft.
 
 **Status: the PCB (v0.15) and switch plates are drawn and pass ERC and DRC. Nothing has been built or tested yet.**
 
@@ -23,18 +23,30 @@ Both halves are made as one panel, one above the other, and broken apart before 
 
 <img src="docs/img/pcb-top.png" alt="Both halves on one panel, seen from above" width="480">
 
+## Case
+
+A first parametric draft, made from the dimensions of the board. It has not been printed; several parts still have to be measured.
+
+[![Draft case: both halves with plain blocks for the keycaps](docs/img/case.png)](https://i7p9h9.github.io/TypeTensor-2026/case.html)
+
+Turn it around and take it apart in the browser:
+
+- [Case for PCB v0.15](https://i7p9h9.github.io/TypeTensor-2026/case.html)
+- [Lower case for PCB v0.16](https://i7p9h9.github.io/TypeTensor-2026/case-sunk.html), with openings in the board for the battery and the controller
+
 ## Files
 
 | Path | Contents |
 |---|---|
-| `docs/` | Plan, parts list and [key layout](docs/layout.html) to look at or print 1:1 |
+| `docs/` | Plan, parts list and [key layout](https://i7p9h9.github.io/TypeTensor-2026/layout.html) to look at or print 1:1 |
 | `layout/` | Key layout source: `layout-kle.json` for Keyboard Layout Editor; `make_html.py` redraws `docs/layout.html` and the picture above; `variants.html` shows the layouts that were compared |
 | `hardware/pcb-v15/` | Current board: both halves on one panel, room for about 1000 mAh per half |
 | `hardware/plate-v14/` | Switch plates for the current board, on one panel |
 | `hardware/lib/` | Project symbols and footprints |
 | `hardware/scripts/` | Board generation and checks |
 | `firmware/` | ZMK configuration |
-| `case/` | Case, after the PCB is proven |
+| `hardware/pcb-v16/` | Variant with openings for the battery and the controller, for a lower case |
+| `case/` | Draft case: build123d source, STEP and STL files |
 
 ## Contributing
 

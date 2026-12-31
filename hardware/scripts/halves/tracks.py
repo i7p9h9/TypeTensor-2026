@@ -8,6 +8,27 @@ def chamfer(pts, k=.6):
         out += [(b[0] + ua[0]*k, b[1] + ua[1]*k), (b[0] + uz[0]*k, b[1] + uz[1]*k)]
     return out + [pts[-1]]
 def hole_xy(half, n): return half.ox + 4.32 + 2.54*((n - 1) if n <= 12 else (24 - n)), AXIS + (7.62 if n <= 12 else -7.62)
+def sunk_columns(half, put, cx, first):
+    """v0.16: from the rear pins along the rear edge, down between controller and battery, then in front of the battery."""
+    hole = {v: n for n, v in half.holes.items() if v}; rear = [c for c in half.cols if hole[half.col(c)] > 12]; front = [c for c in half.cols if hole[half.col(c)] <= 12]
+    web = BATTERY[0] - .6 if half.left else half.ox + 38 + .55*len(rear); near = BATTERY[3] + (.6 if half.left else 1.28); step = .55
+    for i, c in enumerate(reversed(rear)):                            # the last column takes the outermost path
+        px, py = hole_xy(half, hole[half.col(c)]); k = len(rear) - 1 - i; x = cx(c) + (2.85 if c < 6 else -2.85); y = py if k == 0 else py - 1.2 - step*(k - 1)
+        put(half.col(c), B, chamfer(([(px, py)] if k else []) + [(px, y), (web - step*i, y), (web - step*i, near + step*i), (x, near + step*i), (x, first)], .4), .35)
+    if not half.left:                                                 # ground of the rear pins would be cut off by the lanes: it goes outside them
+        px, py = hole_xy(half, 23); put("GND", B, chamfer([(px, py), (px, TOP + .7), (web + .7, TOP + .7), (web + .7, BATTERY[3] + .62), (142, BATTERY[3] + .62)], .4), .5)
+    low = near + step*len(rear)
+    for i, c in enumerate(reversed(front)):
+        px, py = hole_xy(half, hole[half.col(c)]); x = cx(c) + 2.85; y = low + step*i
+        if c == half.cols[0]: y = low + step*(len(front) - 1)
+        put(half.col(c), B, chamfer([(px, py), (px, y), (x, y), (x, first)], .4), .35)
+def sunk_signals(half, put):
+    """v0.16: the other nets of the rear pins take the same way on the front, up to the inner end of the battery."""
+    hole = {v: n for n, v in half.holes.items() if v}; nets = ("SDA", "SCL", "INT", "DET") if half.left else ("VBAT_SW", "RST", "CAPS", "NUM", "LANG")
+    drop = 0 if half.left else 1.25; web = BATTERY[0] - .6 if half.left else 27.4; near = BATTERY[3] + .67; q = .65 if drop else 0      # the right half has a tab at the rear edge
+    for i, net in enumerate(nets):
+        px, py = hole_xy(half, hole[net]); d = .57*i + (q if i else .15 if drop else 0); w = .6 if net == "VBAT_SW" else .35; y = TOP + .6 + d; x = 19.4 - .24*i; e = .57*i + (.15 if drop and i else 0)
+        put(net, F, chamfer([(px, py), (px, y)] + ([(x, y), (x + drop, y + drop)] if drop else []) + [(web - e, y + drop), (web - e, near + e), (141 - .8*i, near + e), (141 - .3*i, near + e + .5*i), (143 if i else 141.45, near + e + .5*i)], .2), w)   # the ends fan out for the router
 def tracks(half):
     """{net: [[layer, start, end, half width]]}"""
     t = {}; L = half.left
@@ -18,7 +39,9 @@ def tracks(half):
     # --- columns
     for i, c in enumerate(half.cols[:8]):
         net = half.col(c); px, py = hole_xy(half, 5 + i); x = cx(c) + (2.85 if c < 6 else -2.85); lane = -1.5 + .68*(7 - i)
+        if SUNK: continue
         put(net, B, [(px, py), (px, py + 1.6), (x, py + 1.6 + abs(x - px)), (x, first)] if i == 0 else chamfer([(px, py), (px, lane), (x, lane), (x, first)]), .4)
+    if SUNK: sunk_columns(half, put, cx, first); sunk_signals(half, put)
     for c in half.cols:
         net = half.col(c); x = cx(c) + 2.85
         for r in range(ROWS):
@@ -52,6 +75,9 @@ def tracks(half):
     span(5, e, 2); put("ROW5", F, [(D(5, 2), R[5]), (D(5, 2) + 1.75, R[5] - 1.75), (D(5, 5), R[5] - 1.75)])
     def lane(r, d, *rest):                                            # between the pin rows toward the outer edge and along it
         px, py = hole_xy(half, 15 + r); x = half.ox + 2.95 - d
+        if SUNK:                                                      # straight from the front row, the outermost hole takes the outermost lane
+            px, py = hole_xy(half, next(n for n, v in half.holes.items() if v == "ROW%d" % r)); y0 = 1.8 - d
+            put("ROW%d" % r, F, chamfer([(px, py), (px, y0), (x, y0), (x, rest[0])])[:-1] + [(x, rest[0])] + list(rest[1:]), .35); return
         put("ROW%d" % r, F, chamfer([(px, py), (px, AXIS - d), (x, AXIS - d), (x, rest[0])])[:-1] + [(x, rest[0])] + list(rest[1:]), .35)
     ox = half.ox; y = R
     lane(1, 0, y[1] - 1, (ox + 3.95, y[1]), (D(1, e), y[1]))

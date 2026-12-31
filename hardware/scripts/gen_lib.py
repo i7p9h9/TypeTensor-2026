@@ -133,6 +133,10 @@ footprint("Choc_V1", "Kailh Choc v1 PG1350, soldered", "through_hole",
      rect(-6.9, -6.9, 6.9, 6.9, "F.Fab", .1), rect(-6.9, -6.9, 6.9, 6.9, "F.CrtYd", .05)], (0, -3))
 footprint("nice_nano_Single", "nice!nano or compatible, chip up. Courtyard covers the pin rows only", "through_hole",
     [e for e in nano if '"B.' not in e and "SOLDER ALL" not in e and "THIS SIDE" not in e], (0, 18))
+# Chip down over an opening in the board: the rows change places, the pads are smaller to stay clear of the edge.
+down = [th(n, (7.62 if n <= 12 else -7.62), 3.8 + 2.54*((n - 1) if n <= 12 else (24 - n)), 1.5, 1.0) for n in range(1, 25)]
+footprint("nice_nano_Down", "nice!nano or compatible, chip down, parts in an opening of the board", "through_hole",
+    down + [rect(-9, 0, 9, 33, "F.Fab", .1), rect(6.77, 2.95, 8.47, 32.6, "F.CrtYd", .05), rect(-8.47, 2.95, -6.77, 32.6, "F.CrtYd", .05)], (0, 18))
 footprint("MSK12C02", "Shouhan MSK12C02 slide switch", "smd", [e for e in sw if '"B.' not in e])
 # Row of holes on a break-off tab, 5 mm wide.
 footprint("MouseBites_5mm", "Break-off tab: six 0.5 mm holes", "exclude_from_pos_files exclude_from_bom", [hole(-2 + .8*i, 0, .5) for i in range(6)])

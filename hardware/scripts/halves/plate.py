@@ -18,11 +18,11 @@ for half in HALVES:
     side.sort(key=lambda l: l[0][1]); line([(PLATE_EDGE, 0)] + [p for l in side for p in l] + [(PLATE_EDGE, PH)], False)
     line([(half.ox, 0), (half.ox, PH)], False)
     far = PH if half.left else 0; near = 0 if half.left else PH; line([(half.ox, near), (PLATE_EDGE, near)], False)
-    xs = [0] + [v for t in TABS for v in (t - TAB/2, t + TAB/2)] + [w]
+    xs = [0] + [v for t in PLATE_TABS for v in (t - TAB/2, t + TAB/2)] + [w]
     for a, z in zip(xs[::2], xs[1::2]): edge((a, y0 + far), (z, y0 + far))
     for i, q in enumerate(half.screws):
         f = load("MountingHole:MountingHole_2.2mm_M2"); board_only(f, "H%d" % (half.base + i + 1)); b.Add(f); x, y = to(q); f.SetPosition(vec(x + 100, y + 60))
-for i, t in enumerate(TABS):
+for i, t in enumerate(PLATE_TABS):
     for x in (t - TAB/2, t + TAB/2): edge((x, PH), (x, PH + GAP))
     for j, y in enumerate((PH + .15, PH + GAP - .15)): f = load(LIB + ":MouseBites_5mm"); board_only(f, "MB%d" % (2*i + j + 1)); b.Add(f); f.SetPosition(vec(t + 100, y + 60))
 save(path, b); print("plates %.2f x %.2f mm" % (max(PLATE_EDGE - h.ox for h in HALVES), 2*PH + GAP)); sys.stdout.flush(); os._exit(0)

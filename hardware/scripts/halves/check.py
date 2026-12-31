@@ -39,11 +39,12 @@ if gap < .3: errors.append("solder joint or screw too close to a switch body: %.
 smd = [p for f in fps.values() for p in f.Pads() if p.GetAttribute() == SMD_]
 if any(p.HitTest(v.GetPosition()) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T for p in smd): errors.append("via in an SMD pad")
 table = {}
-for h in HALVES:                                                      # controller, chip up, USB toward the outer edge
+for h in HALVES:                                                      # controller, USB toward the outer edge
     u = {int(p.GetNumber()): (at(p.GetPosition()), str(p.GetNetname())) for p in fps[h.ref("U", 1)].Pads()}
     x1, y1 = u[1][0]; x12 = u[12][0][0]; y24 = u[24][0][1]
     # From above with USB up, pins 1-12 are on the left. USB to the left: they are nearer to the user. USB to the right: farther.
-    if h.left and not (x1 < x12 and y1 > y24) or not h.left and not (x1 > x12 and y1 < y24): errors.append(h.name + " controller is mirrored")
+    # Chip down, the rows change places.
+    if not (x1 < x12 if h.left else x1 > x12) or (y1 > y24) != (h.left != SUNK): errors.append(h.name + " controller is mirrored")
     if fps[h.ref("U", 1)].IsFlipped(): errors.append(h.name + " controller is on the lower side")
     for n, want in {24: "VBAT_SW", 23: "GND", 22: "RST", 4: "GND", 3: "GND"}.items():
         if u[n][1] != h.net(want): errors.append("%s controller pin %d is on %s" % (h.name, n, u[n][1]))

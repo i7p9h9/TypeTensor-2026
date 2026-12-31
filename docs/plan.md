@@ -4,10 +4,10 @@
 
 | Topic | Decision |
 |---|---|
-| Layout | Variant 3b: 8 columns and 43 keys on the left, 9 columns and 49 keys on the right, 6 rows, 92 keys in total. [See the layout](layout.html), source in `layout/layout-kle.json`. Ten keys are 2u: tall Backspace, Enter and Shift, wide Space and Alt on each half. The rest are 1u |
+| Layout | Variant 3b: 8 columns and 43 keys on the left, 9 columns and 49 keys on the right, 6 rows, 92 keys in total. [See the layout](https://i7p9h9.github.io/TypeTensor-2026/layout.html), source in `layout/layout-kle.json`. Ten keys are 2u: tall Backspace, Enter and Shift, wide Space and Alt on each half. The rest are 1u |
 | Switches and pitch | Kailh Choc v1, 19×19 mm (was 18×18: the bridges in the switch plate came out too narrow), soldered without sockets, FR4 plate 1.2 mm |
 | Board | Two different halves on one 179×274 mm panel, one above the other, joined by break-off tabs. 2 layers, 1.2 or 1.6 mm. The halves differ in width: 160 and 179 mm |
-| Controller | nice!nano compatible (18×33 mm), socketed, chip up on both halves. No solder jumpers any more |
+| Controller | nice!nano compatible (18×33 mm), soldered flat onto the board, chip up on both halves. No solder jumpers any more. Alternatives: [controller options](controller-options.md) |
 | Electronics strip | At the rear, behind the keys (`pcb-v15`). From the inner edge the strip holds the port circuit and switches, the battery, antenna clearance and the controller |
 | Battery | About 1000 mAh per half: two protected 602045 cells in parallel. Fallback: one 801860 |
 | Wireless | BLE between the halves and to the hosts, 3 profiles |
@@ -21,7 +21,7 @@ On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetoo
 
 ## Stage 0. Preparation
 - [x] Install KiCad
-- [ ] Print the [layout](layout.html) 1:1 on paper and try the 19×19 mm pitch by hand
+- [ ] Print the [layout](https://i7p9h9.github.io/TypeTensor-2026/layout.html) 1:1 on paper and try the 19×19 mm pitch by hand
 - [ ] Order the parts with long delivery times (controllers, batteries)
 
 **Done when** the pitch and the layout feel right.
@@ -45,6 +45,8 @@ On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetoo
 ## Stage 2. Assembly
 - [ ] Break the panels apart at the tabs and file the edge
 - [ ] Before fitting the controller, check that VCC, RST and B+ are not shorted to GND
+- [ ] Test each controller before soldering it: it is very hard to remove. Check that nothing sticks out below it, the USB-C shell included
+- [ ] Trim all legs under the board to 1.6 mm
 - [ ] Assemble one half and test it over USB without a battery
 - [ ] With two cells per half: charge both fully and check that their voltages differ by less than 0.05 V before joining them
 - [ ] Check the polarity and connect the battery
@@ -65,9 +67,15 @@ On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetoo
 **Done when** the keyboard has been usable for a week.
 
 ## Stage 4. Case and magnets
+- [x] Parametric draft of both halves, made from the board (`case/`)
+- [x] Lower variant: PCB v0.16 and `case/sunk/`, battery and controller sunk into openings
+- [ ] Choose between v0.15 and v0.16 once the controller is measured (list in `hardware/pcb-v16/README.md`)
+- [ ] Measure the parts marked `GUESS` in `case/params.py` and build the case again
+- [ ] Measure how far a 2u stabilizer reaches below the plate: the case leaves 5.8 mm from the top of the plate
+- [ ] Print a short piece of the joint and the cover first: click, magnets, port
 - [ ] Measure the real thickness of the assembly
 - [ ] FDM case, then MJF PA12
-- [ ] Magnets and pins on the inner side, magnets on the bottom
+- [ ] Magnets on the bottom, to stack the halves (the draft has them on the inner side only)
 
 ## Stage 5. Board v2
 - [ ] More ports for expansion boards at the outer edges, possibly with a microcontroller of their own

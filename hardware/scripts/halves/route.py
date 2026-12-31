@@ -1,5 +1,5 @@
 """Route both halves with many random net orders: python3 halves/route.py [seeds]. Best results first in build/routes-half-*.pkl"""
-import multiprocessing as mp, pickle, random, signal
+import multiprocessing as mp, pickle, random, signal, time
 from model import *
 from router import Router, d_box, load as compile_router
 def load(name): return pickle.load(open(os.path.join(BUILD, "half-%s.pkl" % name), "rb"))

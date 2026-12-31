@@ -1,4 +1,7 @@
-"""PCB v0.15: two different halves made as one panel. Geometry, nets and parts; all dimensions in mm.
+"""Two different halves made as one panel. Geometry, nets and parts; all dimensions in mm.
+
+BOARD=v15 or BOARD=v16 in the environment picks the board. v0.16 has two openings in each half: the battery lies on the floor
+of the case, the controller lies chip down with its parts inside the board.
 
 Both halves are described in the same frame: the outer edge is on the left, the inner edge on the right, y grows toward
 the user. That is the left half seen from above. The right half is seen from below, so the parts that face up there are
@@ -7,21 +10,25 @@ on the back; panel.py turns it over.
 import json, os, sys, uuid
 HERE = os.path.dirname(os.path.abspath(__file__)); HW = os.path.dirname(os.path.dirname(HERE)); BUILD = os.path.join(HW, "build")
 sys.path.insert(0, os.path.dirname(HERE))
-VERSION, NAME, LIB = "0.15", "typetensor", "SplitOrtho"
-OUT, PLATES = os.path.join(HW, "pcb-v15"), os.path.join(HW, "plate-v14")   # the plates did not change
+BOARD = os.environ.get("BOARD", "v15"); SUNK = BOARD == "v16"; assert BOARD in ("v15", "v16")
+VERSION, NAME, LIB = "0." + BOARD[1:], "typetensor", "SplitOrtho"
+if SUNK: BUILD = os.path.join(BUILD, "v16"); os.makedirs(BUILD, exist_ok=True)
+OUT, PLATES = os.path.join(HW, "pcb-" + BOARD), os.path.join(HW, "plate-v14")   # the plates did not change
 SYM_LIB, FP_LIB = os.path.join(HW, "lib", LIB + ".kicad_sym"), os.path.join(HW, "lib", LIB + ".pretty")
 KICAD = os.environ.get("KICAD_SHARE", "/Applications/KiCad/KiCad.app/Contents/SharedSupport")
 ROWS, PITCH, X0 = 6, 19.0, 25.0                      # X0: left border of column 0
 TOP, FRONT, EDGE = -22.0, 114.0, 163.85              # rear, front and inner edge of the boards
 PLATE_EDGE = 157.5
-AXIS = TOP + 11.176                                  # long axis of the controller
+AXIS = -9.6 if SUNK else TOP + 11.176                 # long axis of the controller
 R = [PITCH*(r + .5) - 2.6 for r in range(ROWS)]      # row tracks
 WIDE = [(5, 3), (5, 5)]                              # (row, left column) of the 2u keys in the front row: Alt, Space
 PINS = {1: "P0.06", 2: "P0.08", 3: "GND", 4: "GND", 5: "P0.17", 6: "P0.20", 7: "P0.22", 8: "P0.24", 9: "P1.00", 10: "P0.11",
         11: "P1.04", 12: "P1.06", 24: "RAW", 23: "GND", 22: "RST", 21: "VCC", 20: "P0.31", 19: "P0.29", 18: "P0.02",
         17: "P1.15", 16: "P1.13", 15: "P1.11", 14: "P0.10", 13: "P0.09"}
-GAP, TAB, TABS = 2.0, 5.0, (10, 45, 80, 130)           # break-off tabs between the halves: x of their middle, from the left edge of the panel
-BATTERY = (45.0, -21.2, 138.6, -1.0)                      # room for one long cell or two 602045 in a row
+GAP, TAB, PLATE_TABS = 2.0, 5.0, (10, 45, 80, 130)     # break-off tabs between the halves: x of their middle, from the left edge of the panel
+TABS = (10, 122.85, 132.85) if SUNK else PLATE_TABS
+BATTERY = (45.2, TOP, 138.6, -1.7) if SUNK else (45.0, -21.2, 138.6, -1.0)      # room for one long cell or two 602045 in a row; in v0.16 an opening
+WINDOW = 6.5                                         # v0.16: half width of the opening between the pin rows of the controller
 SMD = "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 
 class Half:
@@ -37,7 +44,11 @@ class Half:
         h = dict(zip(range(5, 13), c)); h.update({16 + i: "ROW%d" % (i + 1) for i in range(5)}); h[13] = "ROW0"
         if left: h.update({14: "DET", 15: "INT", 1: "SDA", 2: "SCL", 3: "GND", 4: "GND", 21: "VCC", 22: "RST", 23: "GND", 24: "VBAT_SW"})
         else: h.update({14: c[8], 15: "CAPS", 23: "NUM", 24: "LANG", 1: "VBAT_SW", 2: "GND", 3: "RST", 4: None, 21: "GND", 22: "GND"})
-        self.holes = h; self.pins = {n: h[n if left else 25 - n] for n in PINS}
+        if SUNK:                                         # chip down: the rows change places, and with them the power pins
+            if left: h = {1: "VBAT_SW", 2: "GND", 3: "RST", 4: "VCC", 22: "GND", 21: "GND", 24: "SDA", 23: "SCL", 20: "INT", 19: "DET", **{5 + i: "ROW%d" % (5 - i) for i in range(6)}, 11: "COL0", 12: "COL1", **{13 + i: "COL%d" % (2 + i) for i in range(6)}}
+            else: h = {24: "VBAT_SW", 23: "GND", 22: "RST", 21: None, 3: "GND", 4: "GND", **{n: "ROW%d" % (5 - i) for i, n in enumerate((1, 2, 5, 6, 7, 8))}, **{9 + i: "COL%d" % i for i in range(9)}, 18: "LANG", 19: "NUM", 20: "CAPS"}
+        self.turned = left == SUNK                       # pin n is in hole 25 - n
+        self.holes = h; self.pins = {n: h[25 - n if self.turned else n] for n in PINS}
         self.port = ("LINK", "GND", "SDA_X" if left else None, "SCL_X" if left else None, "GND", "LINK")
         self.screws = [(X0 + PITCH*c, PITCH*r) for c, r in [(1, 1), (6, 1), (0, 3), (4, 3), (1, 5), (5, 5)] + ([(-1, 5)] if left else [(-1, 1), (-2, 5)])]
         self.led = [("CAPS", 1), ("NUM", 2), ("LANG", 3)] if not left else []
@@ -70,6 +81,9 @@ class Half:
         """No copper where a tab breaks off: 1.5 mm deep and 1 mm to each side."""
         y0, y1 = (FRONT - 1.5, FRONT) if self.left else (TOP, TOP + 1.5)
         return [(x - TAB/2 - 1, y0, x + TAB/2 + 1, y1) for x in ((self.ox + t) if self.left else (EDGE - t) for t in TABS)]
+    def openings(self):
+        """v0.16: openings that reach the edge, for the controller at the outer edge and for the battery at the rear one."""
+        return [(self.ox, AXIS - WINDOW, self.ox + 34.2, AXIS + WINDOW), BATTERY] if SUNK else []
     def cuts(self):
         """Board openings for the plate-mounted stabilizers: x0, y0, x1, y1."""
         res = []
@@ -90,7 +104,7 @@ class Half:
             res.append(("SW%d" % n, "Switch", "SW_Push", "Choc v1" + ("" if k == "1u" else " 2u"), fp("Choc_V1"), {"1": self.col(c), "2": node}, *self.key_xy(r, c), a, u))
             res.append(("D%d" % n, "Device", "D", "1N4148W", dio, {"1": "ROW%d" % r, "2": node}, *self.diode_xy(r, c), -90, False))
         f = self.ref
-        res.append((f("U", 1), LIB, "nice_nano", "nice_nano", fp("nice_nano_Single"), {str(n): v for n, v in self.pins.items()}, self.ox + .52, AXIS, 90, u))
+        res.append((f("U", 1), LIB, "nice_nano", "nice_nano", fp("nice_nano_Down" if SUNK else "nice_nano_Single"), {str(n): v for n, v in self.pins.items()}, self.ox + .52, AXIS, 90, u))
         res += [(f("SW", 60), "Switch", "SW_SPDT", "MSK12C02", fp("MSK12C02"), {"1": "VBAT_SW", "2": "VBAT", "3": None}, 144.5, TOP + 2, 180, u),
                 (f("F", 1), "Device", "Polyfuse", "0.35A hold", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder", {"1": "VBAT", "2": "VBAT_F"}, 151, -9, 0, u),
                 (f("R", 1), "Device", "R", "4R7 1W", "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder", {"1": "VBAT_F", "2": "LINK"}, 159, -9, 0, u),

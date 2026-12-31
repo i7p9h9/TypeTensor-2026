@@ -81,7 +81,7 @@ def picture(path, gap=8, pad=7):
         for name, a, z in (("controller", .5, 34), ("battery", 41.2 if side == 0 else 60.2, 134.8 if side == 0 else 153.8)):
             x = x0 + (a if side == 0 else W[1] - z); rect(x, pad + 2, z - a, 18, 1.5, "none", "#9fb0b5", ' stroke-dasharray="1.4 1"'); text(name, x + (z - a)/2, pad + 11, 4, "#6c8188")
         inner = x0 + W[0] if side == 0 else x0
-        for y in (12, 112): rect(inner - 3.4 if side == 0 else inner + .4, pad + y, 3, 12, .8, "#d9772b")
+        for y in (-9, 14, 62, 100): rect(inner - 3.4 if side == 0 else inner + .4, pad + STRIP + y - 5, 3, 10, .8, "#d9772b")   # MAGNET_Y in case/params.py
         for i in range(6): add('<circle cx="%.2f" cy="%.2f" r=".85" fill="#b8901f"/>' % (inner + (-2.67 if side == 0 else 2.67), pad + STRIP + 31.72 + 2.54*i))
     for side, x, y, w, h, k, _ in keys(path):
         up, _, low = k.partition("\n"); wide = len(up) > 1; home = up in HOME and not wide

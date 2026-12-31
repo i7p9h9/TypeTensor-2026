@@ -1,8 +1,8 @@
 # Parts list: one keyboard without a case
 
-Quantities cover both halves of the v0.15 board (92 keys). Prices are a guide from December 2026, in euros, from shops that deliver in the EU. Everything comes to **about €305** with the boards, but without tools, battery shipping and the magnetic USB-C adapter. **The design has not been built yet:** see the checks in [plan.md](plan.md) before buying.
+Quantities cover both halves of the v0.15 board (92 keys). Prices are a guide from December 2026, in euros, from shops that deliver in the EU. Everything comes to **about €298** with the boards, but without tools, battery shipping and the magnetic USB-C adapter. **The design has not been built yet:** see the checks in [plan.md](plan.md) before buying.
 
-## 1. Switches, keycaps, sockets
+## 1. Switches, keycaps, pins
 
 | Part | Needed | Buy | Price |
 |---|---|---|---|
@@ -12,10 +12,9 @@ Quantities cover both halves of the v0.15 board (92 keys). Prices are a guide fr
 | MBK 2u keycaps, [black](https://keycapsss.com/MBK-Choc-Low-Profile-Blank-Keycaps/KC10130-2U-BK) | 10 | 10 | €12.00 |
 | [Kailh Choc stabilizers, set with 8×2u](https://keycapsss.com/keyboard-parts/parts/163/kailh-choc-stabilizer-2u-6.25u-plate-mount-1350) | 10 of 2u | 2 sets | €21.80 |
 | [MSK12C02 power switch, 2 pcs](https://keycapsss.com/keyboard-parts/parts/259/slide-switch-smd-msk12c02-2pcs) | 2 | 1 pack | €1.50 |
-| [Sockets, 2.54 mm, 7 mm high, row of 40 contacts](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-7mm) | 4 rows of 12 | 2 | €6.80 |
 | [2×12 pin headers for the controller](https://keycapsss.com/keyboard-parts/parts/142/pin-header-2x12-pins-1x-5-pins), if not supplied with it | 2 | 2 | €3.80 |
 
-- The 7 mm sockets suit a prototype. For a thin case there are [low ones, 3 mm](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-3mm), but ordinary square pins do not fit them.
+- The controller is soldered flat with single pins pulled out of the header strip: [how to](controller-options.md). To keep it removable, add 2 rows of [7 mm sockets](https://keycapsss.com/Single-Row-Socket-Headers-2.54-Pitch/KC10148-7mm), €6.80, and print the case from `case/sockets/`.
 
 ## 2. Controllers
 

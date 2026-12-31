@@ -17,15 +17,24 @@ def split(segs):
 def outline(edge):
     """Contour of two stacked boards with corner radius 2 joined by the tabs; edge(points) draws a segment or, with a middle point, an arc."""
     k = 2 - 2**.5
-    def board(w, y0, y1, open_top):
-        far = y0 if open_top else y1; near = y1 if open_top else y0
+    def board(w, y0, y1, open_top, half):
         for y in (y0, y1):
             i = 1 if y == y0 else -1
             for x, j in ((0, 1), (w, -1)): edge((x + 2*j, y), (x, y + 2*i), (x + k*j, y + k*i))
-        edge((0, y0 + 2), (0, y1 - 2)); edge((w, y0 + 2), (w, y1 - 2)); edge((2, near), (w - 2, near))
-        xs = [2] + [v for t in TABS for v in (t - TAB/2, t + TAB/2)] + [w - 2]
-        for a, z in zip(xs[::2], xs[1::2]): edge((a, far), (z, far))
-    board(W[0], 0, H, False); board(W[1], Y2, Y2 + H, True)
+        left, right, front, rear = [y0 + 2, y1 - 2], [y0 + 2, y1 - 2], [2, w - 2], [2, w - 2]; tabs = [v for t in TABS for v in (t - TAB/2, t + TAB/2)]
+        (rear if open_top else front)[1:1] = tabs
+        if SUNK:                                                      # both openings, with corners a 2 mm cutter can make
+            q = 1; m = q*(1 - .5**.5); to = (lambda x: x - half.ox) if half.left else (lambda x: EDGE - x); s = 1 if half.left else -1
+            (_, a, x, z), (u, _, v, d) = half.openings(); a, z, d = a - TOP + y0, z - TOP + y0, d - TOP + y0; out, x = to(half.ox), to(x)
+            side = left if half.left else right; side[1:1] = [a, z]
+            edge((out, a), (x - q*s, a)); edge((x - q*s, a), (x, a + q), (x - m*s, a + m)); edge((x, a + q), (x, z - q)); edge((x, z - q), (x - q*s, z), (x - m*s, z - m)); edge((x - q*s, z), (out, z))
+            u, v = sorted((to(u), to(v))); rear[:] = sorted(rear + [u, v]); y = y0
+            edge((u, y), (u, d - q)); edge((u, d - q), (u + q, d), (u + m, d - m)); edge((u + q, d), (v - q, d)); edge((v - q, d), (v, d - q), (v - m, d - m)); edge((v, d - q), (v, y))
+        for xs, y in ((rear, y0), (front, y1)):
+            for a, z in zip(xs[::2], xs[1::2]): edge((a, y), (z, y))
+        for ys, x in ((left, 0), (right, w)):
+            for a, z in zip(ys[::2], ys[1::2]): edge((x, a), (x, z))
+    board(W[0], 0, H, False, HALVES[0]); board(W[1], Y2, Y2 + H, True, HALVES[1])
     for t in TABS:
         for x in (t - TAB/2, t + TAB/2): edge((x, H), (x, Y2))
 def drawer(b):

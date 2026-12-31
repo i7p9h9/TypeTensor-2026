@@ -43,7 +43,7 @@ class Placed:
     def target(self, half, ref):
         if ref[0] == "U":
             from tracks import hole_xy
-            return {str(n): hole_xy(half, n if half.left else 25 - n) for n in (1, 12, 13, 24)}
+            return {str(n): hole_xy(half, 25 - n if half.turned else n) for n in (1, 12, 13, 24)}
         r, c = next(q for q in half.cells if half.number(*q) == int(ref[2:])); p = half.pins_xy(r, c); return {"1": p[0], "2": p[1]}
     def texts(self):
         h, b = self.half, self.b; up = "F" if h.left else "B"
@@ -59,6 +59,9 @@ class Placed:
             for s, x in (("4k7", 150.2), ("330", 154), ("330", 157.8), ("4k7", 161.6)): text(s, x, -2.7, .8)
         for net, i in h.led: text(net, 160.7, 6.1 + 5.2*(i - 1), .9); text("1k5", 160.7, 6.1 + 5.2*(i - 1), .8, "F")
         for i, s in enumerate(("B+", "GND", "SDA", "SCL", "GND", "B+") if h.left else ("B+", "GND", "-", "-", "GND", "B+")): text(s, 158.75, 31.72 + 2.54*i, .8)
+        if SUNK:
+            for s, y in (("%s HALF. THIS SIDE UP, DIODES BELOW. CONTROLLER: CHIP DOWN, USB OUTWARD" % h.name.upper(), -.4), ("TypeTensor-2026 v%s  CC BY-NC-ND 4.0. PROTECTED CELLS ONLY, JOIN AT EQUAL VOLTAGE" % VERSION, 1.3)): text(s, (BATTERY[0] + BATTERY[2])/2, y, 1)
+            return
         self.items.append(rect(b, *BATTERY, pcbnew.F_SilkS if h.left else pcbnew.B_SilkS, .15))
         for s, y, z in (("%s HALF" % h.name.upper(), -18.2, 1.5), ("THIS SIDE UP, DIODES BELOW", -15.3, 1.1), ("Li-Po 801860, or two 602045 in parallel", -12, 1.2), ("PROTECTED CELLS ONLY. JOIN TWO CELLS ONLY AT EQUAL VOLTAGE", -9.4, 1), ("TypeTensor-2026 v" + VERSION, -6, 1.1), ("CC BY-NC-ND 4.0", -3.6, 1)): text(s, (BATTERY[0] + BATTERY[2])/2, y, z)
     def zones(self):
@@ -73,6 +76,7 @@ class Placed:
             b.Add(z); self.items.append(z)
         box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         self.keep = [(h.ox + 27, AXIS - 5.8, h.ox + 34, AXIS + 5.8), (h.ox + 34, AXIS - 9, h.ox + 40.5, AXIS + 8.8)]
+        if SUNK: self.keep = [(h.ox + 34.2, AXIS - 6.6, h.ox + 37.7, AXIS + 6.6)]
         for k in self.keep: zone(box(*k), (pcbnew.F_Cu, pcbnew.B_Cu), True)
         for k in h.tab_keep(): zone(box(*k), (pcbnew.F_Cu, pcbnew.B_Cu), True, "tab"); self.keep.append(k)
         for l in (pcbnew.F_Cu, pcbnew.B_Cu): zone(box(h.ox + .4, TOP + .4, EDGE - .4, FRONT - .4), (l,), False)
@@ -95,7 +99,7 @@ if __name__ == "__main__":
         sh = lambda q: (q[0] - ox, q[1] - oy); box = lambda q: (*sh(q[:2]), *sh(q[2:])); fixed = {}
         for net, segs in tracks(half).items(): fixed[pl.node(net).GetNetCode()] = [[l, sh(a), sh(z), w] for l, a, z, w in segs]
         code = {str(n): v.GetNetCode() for n, v in b.GetNetsByName().items() if str(n)}
-        pickle.dump(dict(w=EDGE - ox, h=FRONT - oy, pads=pads, cuts=[box(c) for c in half.cuts()], keep=[box(k) for k in pl.keep], code=code, fixed=fixed, gnd=half.net("GND"),
+        pickle.dump(dict(w=EDGE - ox, h=FRONT - oy, pads=pads, cuts=[box(c) for c in half.cuts() + half.openings()], keep=[box(k) for k in pl.keep], code=code, fixed=fixed, gnd=half.net("GND"),
                          power=[half.net(n) for n in ("VBAT", "VBAT_F", "VBAT_SW", "VCC", "LINK")], origin=(ox, oy)), open(os.path.join(BUILD, "half-%s.pkl" % half.name), "wb"))
         pcbnew.SaveBoard(os.path.join(BUILD, "half-%s.kicad_pcb" % half.name), b); print(half.name, "%.2f x %.2f mm" % (EDGE - ox, FRONT - oy), len(pads))
     sys.stdout.flush(); os._exit(0)
