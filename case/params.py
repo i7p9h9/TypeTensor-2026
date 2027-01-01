@@ -4,9 +4,9 @@ GUESS marks what has not been measured on a real part: measure it, change the nu
 """
 import os
 CASE = os.environ.get("CASE") or "flush"        # flush: the controller is soldered straight onto the board; sockets: it stands in 7 mm sockets
-FLUSH, SUNK = CASE != "sockets", CASE == "sunk"  # sunk: PCB v0.16, controller chip down in an opening, battery on the floor of the tray
+FLUSH, SUNK, SLIM = CASE != "sockets", CASE in ("sunk", "slim"), CASE == "slim"    # slim: PCB v0.19, sunk without a strip beside the keys; sunk: PCB v0.16, controller chip down in an opening, battery on the floor of the tray
 # Printing
-WALL, INNER_WALL = 2.4, 3.0      # outer walls; wall between the halves, which holds the magnets
+WALL, INNER_WALL = 2.4, 2.4 if SLIM else 3.0      # outer walls; wall between the halves, which holds the magnets
 FLOOR, ROOF = 1.6, 1.6
 GAP = 0.4                        # around the board
 FIT = 0.15                       # between the tray and the cover
@@ -42,10 +42,11 @@ POWER_H, POWER_OUT, POWER_KNOB = 1.4, 1.8, 3.6      # GUESS: MSK12C02 height, kn
 SLIDER_H, SLIDER_KNOB = 5.0, (6.0, 4.0, 2.5)        # GUESS: SK13D07 height; knob travel, length, height of its middle
 PAIR_H = 4.3                     # push button from the parts list
 LED_H = 0.8
+LOW_H = {"F": 1.7, "C": 1.7, "Q": 1.2, "R": 0.7, "D": 1.35}    # slim: parts on the lower side. GUESS: fuse and capacitor
 # Magnets: blocks, set into the inner wall from inside, magnetized through the thickness
 MAGNET, MAGNET_FIT = (10.0, 3.0, 2.0), 0.15    # along the edge, height, thickness
 MAGNET_SKIN = 0.6                # plastic left between the magnet and the joint
-MAGNET_Y = (-9.0, 14.0, 62.0, 100.0)
+MAGNET_Y = (-11.0, 38.0, 76.0, 102.0) if SLIM else (-9.0, 14.0, 62.0, 100.0)    # slim: between the notches for the stabilizers
 # Cover: tongue on the tray, groove in the cover, small beads that click
 TONGUE, TONGUE_H, BEAD = 1.0, 2.5, 0.35
 FOOT = (10.4, 0.6)               # recesses for 10 mm rubber feet

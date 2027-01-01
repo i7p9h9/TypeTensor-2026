@@ -33,6 +33,7 @@ Turn it around and take it apart in the browser:
 
 - [Case for PCB v0.15](https://i7p9h9.github.io/TypeTensor-2026/case.html)
 - [Lower case for PCB v0.16](https://i7p9h9.github.io/TypeTensor-2026/case-sunk.html), with openings in the board for the battery and the controller
+- [Case for PCB v0.19](https://i7p9h9.github.io/TypeTensor-2026/case-slim.html), without a strip beside the keys
 
 ## Files
 
@@ -46,6 +47,9 @@ Turn it around and take it apart in the browser:
 | `hardware/scripts/` | Board generation and checks |
 | `firmware/` | ZMK configuration |
 | `hardware/pcb-v16/` | Variant with openings for the battery and the controller, for a lower case |
+| `hardware/pcb-v17/` | v0.16 with the indicators and power parts of the right half moved off the strip beside the keys |
+| `hardware/pcb-v18/` | v0.17 with I2C on both ports and only the Caps indicator |
+| `hardware/pcb-v19/` | v0.18 without the strip beside the keys: each half is 6.35 mm narrower, the port is in the rear corner |
 | `case/` | Draft case: build123d source, STEP and STL files |
 
 ## Contributing

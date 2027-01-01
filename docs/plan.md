@@ -12,12 +12,12 @@
 | Battery | About 1000 mAh per half: two protected 602045 cells in parallel. Fallback: one 801860 |
 | Wireless | BLE between the halves and to the hosts, 3 profiles |
 | Charging in v1 | USB-C with a magnetic adapter. Joined halves charge together: the batteries are linked through a fuse and 4.7 ohm on each half |
-| Port | One, at the inner edge: `B+ GND SDA SCL GND B+`. It joins the halves and takes I2C expansion boards. Only the left half has I2C, so expansion boards work with that half |
-| Indicators | Caps, Num and keyboard language, 0805, on the right half only, at the inner edge. Each has its own controller line |
+| Port | One, at the inner edge: `B+ GND SDA SCL GND B+`. It joins the halves and takes I2C expansion boards. Up to v0.17 only the left half has I2C; [v0.18](../hardware/pcb-v18/README.md) has it on both |
+| Indicators | Caps, Num and keyboard language, 0805, on the right half only, at the inner edge. Each has its own controller line. v0.18 keeps only Caps |
 | License | CC BY-NC-ND 4.0 for now: building for yourself is allowed, selling is not. Pull requests are not accepted. A move to MIT is under discussion |
 | Encoder | Only as an expansion module |
 
-On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetooth channel slider 2 (INT and DET; the third position closes neither line). On the right half the 6×9 matrix takes 15 and the indicators 3. Neither half has free pins left at the edges of the controller.
+On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetooth channel slider 2 (INT and DET; the third position closes neither line). On the right half the 6×9 matrix takes 15 and the indicators 3. Neither half has free pins left at the edges of the controller. In v0.18 the right half gives two indicator pins to I2C.
 
 ## Stage 0. Preparation
 - [x] Install KiCad
@@ -69,6 +69,7 @@ On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetoo
 ## Stage 4. Case and magnets
 - [x] Parametric draft of both halves, made from the board (`case/`)
 - [x] Lower variant: PCB v0.16 and `case/sunk/`, battery and controller sunk into openings
+- [x] Variant for PCB v0.19, `case/slim/`: no strip beside the keys, port in the rear corner
 - [ ] Choose between v0.15 and v0.16 once the controller is measured (list in `hardware/pcb-v16/README.md`)
 - [ ] Measure the parts marked `GUESS` in `case/params.py` and build the case again
 - [ ] Measure how far a 2u stabilizer reaches below the plate: the case leaves 5.8 mm from the top of the plate
@@ -83,6 +84,7 @@ On the left half the 6×8 matrix takes 14 GPIO, the port 2 (I2C) and the Bluetoo
 - [ ] Common to all modules: the input is battery voltage; the 3.3 V regulator and the protection are on the module itself
 - [ ] The port is wired ahead of the power switch, so a module stays powered when the keyboard is off. It needs a regulator with an enable input, driven for example by the I2C lines: their pull-ups are powered by the controller
 - [ ] Extra battery module: a protected cell, its own 0.35 A fuse and 4.7 ohm 1 W resistor. If it sits between the halves, it needs connectors on both sides and all 6 lines passed through. The user should not have to watch battery voltages, so the module has a power controller. With a large voltage difference or a deeply discharged cell it lets only a small current through, and it connects directly once the voltages are close. Choose the circuit and the chip before laying out the module
+- [ ] Firmware for modules on either half: each half looks for a module every 0.5 s. If both see it, the right one takes it and tells the left one over Bluetooth, which stops asking until it is released. Drivers must set the module up again each time it appears
 - [ ] Wide scroll wheel module: a roller with a magnet and an AS5600 sensor on I2C
 - [ ] Trackpad module, Azoteq TPS65 on I2C. The existing ZMK driver also needs the RDY signal, which the port lacks. Decide before layout: change the driver to polling, put a microcontroller on the module, or add a line to the port
 

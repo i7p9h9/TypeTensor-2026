@@ -11,6 +11,7 @@ for y, row in enumerate(layout):                                     # the switc
     for k in row:
         if isinstance(k, dict): x += k.get("x", 0); w, h = k.get("w", 1), k.get("h", 1); continue
         right = x >= 8; X, Y = ((x - 10 + w/2)*PITCH, (y + h/2)*PITCH); keys.append((right, round((EDGE - PLATE_EDGE - .5 + X) if right else (x + w/2)*PITCH + 2.2, 2), round(Y - TOP + (Y2 if right else 0), 2), w, h)); x += w; w = h = 1
+contour = pcbnew.SHAPE_POLY_SET(); b.GetBoardPolygonOutlines(contour, True) if SLIM else None
 rects = [(at(d.GetStart()), at(d.GetEnd())) for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_RECT]
 rects = [(min(a[0], z[0]), min(a[1], z[1]), max(a[0], z[0]), max(a[1], z[1])) for a, z in rects]
 sw = {r: f for r, f in fps.items() if r[:2] == "SW" and int(r[2:]) % 100 < 60}; seen = set()
@@ -28,6 +29,9 @@ for ref, f in sw.items():
         for e in (-1, 1):
             for u, v, wu, wv in ((.45 if turned else -.45, 12, 5.5, 5.3), (7.25 if turned else -7.25, 12, 3.5, 4)):
                 c = (x + side*u, y + e*v) if turned else (x + e*v, y + u); s = (wu, wv) if turned else (wv, wu)
+                if min(c[0] - s[0]/2, abs(W[0] - c[0] - s[0]/2) if y < Y2 else 99) < .02:         # open to the inner edge
+                    if contour.Contains(pcbnew.VECTOR2I(pcbnew.FromMM(c[0] + 100), pcbnew.FromMM(c[1] + 60))): errors.append("%s: notch missing at %.2f, %.2f" % (ref, *c))
+                    continue
                 if not any(abs((q[0]+q[2])/2 - c[0]) < .03 and abs((q[1]+q[3])/2 - c[1]) < .03 and abs(q[2]-q[0]-s[0]) < .03 and abs(q[3]-q[1]-s[1]) < .03 for q in rects): errors.append("%s: stabilizer opening missing at %.2f, %.2f" % (ref, *c))
     for g in fps.values():
         for p in g.Pads():

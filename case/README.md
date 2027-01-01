@@ -36,6 +36,19 @@ At the cover it is 14.1 mm high, at the keycaps 14.9 mm. The controller is solde
 
 USB-C is close to the desk: its middle is at 3.9 mm, and a plug 7.5 mm thick reaches down to 0.1 mm. The opening in the wall therefore runs down to the desk, and the case needs rubber feet of about 2 mm (they stick out 1.4 mm).
 
+### Variant for PCB v0.19
+
+`slim/` holds the case for [PCB v0.19](../hardware/pcb-v19/README.md), which has no strip beside the keys. 3D page: `docs/case-slim.html`, works offline.
+
+![Variant for PCB v0.19](../docs/img/case-slim.png)
+
+- Left half 159.3 x 141.6 mm, right half 178.3 x 141.6 mm. Heights are those of the variant for v0.16.
+- The cover lies only behind the keys. Its higher part is 23 mm wide, at the joint, over the port and the switches.
+- With the halves joined there are 5.6 mm between the keycaps of the two sides, if a keycap is 18 mm wide. The wall at the joint is 2.4 mm thick.
+- The left power switch is reached through a slot in the outer wall, open from below for a fingertip. A groove inside the wall lets its knob pass when the board is lowered.
+- Magnets sit at other heights along the joint than in the other variants, between the channels of the stabilizers. Halves of different variants do not fit together.
+- Pressed keycaps pass the wall at the joint and the screw heads with 0.4 and 0.2 mm to spare. Measure the keycaps first.
+
 ### What limits the height
 
 | Under the board | Below the board, mm | Source |

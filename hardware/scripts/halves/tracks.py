@@ -24,11 +24,13 @@ def sunk_columns(half, put, cx, first):
         put(half.col(c), B, chamfer([(px, py), (px, y), (x, y), (x, first)], .4), .35)
 def sunk_signals(half, put):
     """v0.16: the other nets of the rear pins take the same way on the front, up to the inner end of the battery."""
-    hole = {v: n for n, v in half.holes.items() if v}; nets = ("SDA", "SCL", "INT", "DET") if half.left else ("VBAT_SW", "RST", "CAPS", "NUM", "LANG")
+    hole = {v: n for n, v in half.holes.items() if v}; nets = ("SDA", "SCL", "INT", "DET") if half.left else ("VBAT_SW", "RST", "VCC", "CAPS", "ROW0") if BUS else ("VBAT_SW", "RST", "CAPS", "NUM", "LANG")
     drop = 0 if half.left else 1.25; web = BATTERY[0] - .6 if half.left else 27.4; near = BATTERY[3] + .67; q = .65 if drop else 0      # the right half has a tab at the rear edge
     for i, net in enumerate(nets):
         px, py = hole_xy(half, hole[net]); d = .57*i + (q if i else .15 if drop else 0); w = .6 if net == "VBAT_SW" else .35; y = TOP + .6 + d; x = 19.4 - .24*i; e = .57*i + (.15 if drop and i else 0)
-        put(net, F, chamfer([(px, py), (px, y)] + ([(x, y), (x + drop, y + drop)] if drop else []) + [(web - e, y + drop), (web - e, near + e), (141 - .8*i, near + e), (141 - .3*i, near + e + .5*i), (143 if i else 141.45, near + e + .5*i)], .2), w)   # the ends fan out for the router
+        put(net, F, chamfer([(px, py), (px, y)] + ([(x, y), (x + drop, y + drop)] if drop else []) + [(web - e, y + drop), (web - e, near + e), *(((half.diode_xy(0, 6)[0], near + e), (half.diode_xy(0, 6)[0], R[0])) if net == "ROW0" else ((143.3 - .8*i, near + e), (143.3 - .3*i, near + e + .5*i), (144 if i else 143.8, near + e + .5*i)) if BUS and not half.left else ((141 - .8*i, near + e), (141 - .3*i, near + e + .5*i), (143 if i else 141.45, near + e + .5*i)))], .2), w)   # the ends fan out for the router
+    if BUS and not half.left:                                         # from the front row, below the others; the router takes them over from there
+        for net, y in (("SCL", 1.98), ("SDA", 2.55)): px, py = hole_xy(half, hole[net]); put(net, F, chamfer([(px, py), (px, y), (135, y)], .4), .35)
 def tracks(half):
     """{net: [[layer, start, end, half width]]}"""
     t = {}; L = half.left

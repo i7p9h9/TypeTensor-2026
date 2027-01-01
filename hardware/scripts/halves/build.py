@@ -18,6 +18,8 @@ def net_of(b, name):
     return n
 def rect(b, x0, y0, x1, y1, layer, w):
     e = pcbnew.PCB_SHAPE(b); e.SetShape(pcbnew.SHAPE_T_RECT); e.SetStart(P(x0, y0)); e.SetEnd(P(x1, y1)); e.SetLayer(layer); e.SetWidth(mm(w)); b.Add(e); return e
+LABEL = {"SW60": (4.9, 0), "SW61": (0, 3.1), "SW62": (0, 4.9), "SW160": (0, 3.4), "F1": (0, 2.6), "R1": (0, 0), "C1": (0, 3.1), "Q1": (-1.7, 2.35), "Q2": (0, 2.5), "R2": (0, -1.4), "R3": (0, -1.5), "R4": (0, 1.45), "R5": (0, 1.4),
+         "F101": (0, 0), "Q101": (0, 2.4), "Q102": (0, 2.4), "C101": (0, 3.1), "R102": (1, -1.35), "R103": (0, -1.35), "R104": (0, 1.35), "R105": (0, 1.35), "R106": (0, 2.3)}
 class Placed:
     def __init__(self, b, half):
         self.b, self.half, self.items, self.fps = b, half, [], {}; add = self.items.append
@@ -37,7 +39,7 @@ class Placed:
             self.fps[ref] = f; add(f)
         for i, (x, y) in enumerate(half.screws):
             f = load("MountingHole:MountingHole_2.2mm_M2"); board_only(f, "H%d" % (half.base + i + 1)); b.Add(f); f.SetPosition(P(x, y)); self.fps[f.GetReference()] = f; add(f)
-        self.cut_items = [rect(b, *c, pcbnew.Edge_Cuts, .1) for c in half.cuts()]; self.items += self.cut_items
+        self.cut_items = [rect(b, *c, pcbnew.Edge_Cuts, .1) for c in half.cuts() if c not in half.notches()]; self.items += self.cut_items
         self.texts(); self.zones()
     def pin1(self, half, ref): return int(ref[2:]) % 100 < 60
     def target(self, half, ref):
@@ -49,7 +51,12 @@ class Placed:
         h, b = self.half, self.b; up = "F" if h.left else "B"
         def text(s, x, y, size=1.0, side=up):
             t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(P(x, y)); t.SetTextSize(vec(size, size)); t.SetTextThickness(mm(size*.15)); t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS); t.SetMirrored(side == "B"); b.Add(t); self.items.append(t)
-        text("PWR", 144.5, -16.5, .8); text("F1", 151, -6.4, .8); text("4R7", 159, -6.4, .8); text("C1", 160.6, 50.1, .8); text("BAT", 143.77, -10.4, .8)
+        if SLIM: return self.slim_texts(text)
+        corner = CORNER and not h.left; text("PWR", 144.5, -16.5, .8); text("BAT", 143.77, -10.4, .8)
+        for s, x, y in (("F1", 150.8, -1.7), ("4R7", 155.4, 0)) if corner else (("F1", 151, -6.4), ("4R7", 159, -6.4), ("C1", 160.6, 50.1)): text(s, x, y, .8)
+        if corner: text("C1", 155.4, 0, .8, "F")
+        if BUS:
+            for s, x, y in (("Q1", 160.6, 6.5), ("Q2", 160.6, 11.5)) if h.left else (("Q1", 157.55, -16.1), ("Q2", 157.55, -11.4), ("330", 161.6, -15.75), ("330", 161.6, -10.65), ("4k7", 161.6, -5.55), ("4k7", 161.6, -.45)): text(s, x, y, .8)
         for n in (1, 2):
             pads = {p.GetNumber(): at(p.GetPosition()) for p in self.fps[h.ref("J", n)].Pads()}
             for s, p in (("+", "1"), ("-", "2")): text(s, pads[p][0], pads[p][1] + 2.35)
@@ -57,13 +64,27 @@ class Placed:
         if h.left:
             text("BT", 155.8, -16.5, .8); text("PAIR", 159.1, -11.7, .8)
             for s, x in (("4k7", 150.2), ("330", 154), ("330", 157.8), ("4k7", 161.6)): text(s, x, -2.7, .8)
-        for net, i in h.led: text(net, 160.7, 6.1 + 5.2*(i - 1), .9); text("1k5", 160.7, 6.1 + 5.2*(i - 1), .8, "F")
-        for i, s in enumerate(("B+", "GND", "SDA", "SCL", "GND", "B+") if h.left else ("B+", "GND", "-", "-", "GND", "B+")): text(s, 158.75, 31.72 + 2.54*i, .8)
+        for net, i in h.led:
+            x, y = (LED_X[i], -16) if corner else (160.7, 6.1 + 5.2*(i - 1)); text({"CAPS": "CAP", "LANG": "LNG"}.get(net, net) if corner else net, x, y, .8 if corner else .9); text("1k5", x, y, .8, "F")
+        for i, s in enumerate(("B+", "GND", "SDA", "SCL", "GND", "B+") if h.left or BUS else ("B+", "GND", "-", "-", "GND", "B+")): text(s, 158.75, 31.72 + 2.54*i, .8)
         if SUNK:
             for s, y in (("%s HALF. THIS SIDE UP, DIODES BELOW. CONTROLLER: CHIP DOWN, USB OUTWARD" % h.name.upper(), -.4), ("TypeTensor-2026 v%s  CC BY-NC-ND 4.0. PROTECTED CELLS ONLY, JOIN AT EQUAL VOLTAGE" % VERSION, 1.3)): text(s, (BATTERY[0] + BATTERY[2])/2, y, 1)
             return
         self.items.append(rect(b, *BATTERY, pcbnew.F_SilkS if h.left else pcbnew.B_SilkS, .15))
         for s, y, z in (("%s HALF" % h.name.upper(), -18.2, 1.5), ("THIS SIDE UP, DIODES BELOW", -15.3, 1.1), ("Li-Po 801860, or two 602045 in parallel", -12, 1.2), ("PROTECTED CELLS ONLY. JOIN TWO CELLS ONLY AT EQUAL VOLTAGE", -9.4, 1), ("TypeTensor-2026 v" + VERSION, -6, 1.1), ("CC BY-NC-ND 4.0", -3.6, 1)): text(s, (BATTERY[0] + BATTERY[2])/2, y, z)
+    def slim_texts(self, text):
+        h = self.half; up, low = "FB" if h.left else "BF"; name = {"SW60": "PWR", "SW61": "BT", "SW62": "PAIR", "F1": "F1", "R1": "4R7", "C1": "C1", "Q1": "Q1", "Q2": "Q2", "R2": "330", "R3": "330", "R4": "4k7", "R5": "4k7", "R6": "1k5"}
+        for ref, f in self.fps.items():
+            n = ref if h.left else ref.replace("10", "", 1) if ref != "SW160" else "SW60"
+            if n not in name: continue
+            x, y = at(f.GetPosition()); upper = f.IsFlipped() != h.left; dx, dy = LABEL.get(ref, (0, 0)); text(name[n], x + dx, y + dy, .8, up if upper else low)
+        for n in (1, 2):
+            for p in self.fps[h.ref("J", n)].Pads(): x, y = at(p.GetPosition()); text("+" if p.GetNumber() == "1" else "-", x, y + 2.35)
+        text("BAT", 143.77, -10.4, .8); text("RST", 149.98, -16.4 if h.left else -11.7, .8)
+        if not h.left: text("CAP", 150.9, -16.2, .8)
+        for i, c in enumerate("+GDCG+"): text(c, 153.25, PORT_XY[1] + 2.54*i, .8)
+        x = (BATTERY[0] + BATTERY[2])/2
+        for s, y in (("%s HALF. THIS SIDE UP, DIODES BELOW. CONTROLLER: CHIP DOWN, USB OUTWARD" % h.name.upper(), -.4), ("TypeTensor-2026 v%s  CC BY-NC-ND 4.0. PROTECTED CELLS ONLY, JOIN AT EQUAL VOLTAGE" % VERSION, 1.3)): text(s, x, y, 1)
     def zones(self):
         h, b = self.half, self.b
         def zone(pts, layers, rule, name="antenna"):

@@ -42,6 +42,7 @@ Prices from [TME](https://www.tme.eu/es/) without VAT, for the quantity in the "
 | Green LED, 0805 | [LL-S170UGC-1B](https://www.tme.eu/es/katalog/?queryPhrase=LL-S170UGC-1B) | 1 | 10 | €0.56 |
 
 - `C1` and `C101` (10 µF, 1206) are optional and not listed.
+- Board v0.18 needs other numbers: 4 pcs BSS138 (SOT-23), 4 x 330 ohm, 4 x 4.7 kohm, 1 x 1.5 kohm and one LED.
 
 ## 4. Batteries
 

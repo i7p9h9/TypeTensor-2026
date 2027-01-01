@@ -1,4 +1,4 @@
-"""Route both halves with many random net orders: python3 halves/route.py [seeds]. Best results first in build/routes-half-*.pkl"""
+"""Route both halves with many random net orders: python3 halves/route.py [seeds] [left|right]. Best results first in build/routes-half-*.pkl"""
 import multiprocessing as mp, pickle, random, signal, time
 from model import *
 from router import Router, d_box, load as compile_router
@@ -22,7 +22,7 @@ def safe(a):
     finally: signal.alarm(0)
 if __name__ == "__main__":
     compile_router()                                                  # once, before the workers start
-    for half in HALVES:
+    for half in [h for h in HALVES if h.name in (sys.argv[2:] or ("left", "right"))]:
         with mp.Pool(7) as p: res = sorted(p.imap_unordered(safe, [(half.name, s) for s in range(int(sys.argv[1]) if len(sys.argv) > 1 else 60)]), key=lambda t: t[0])
         print(half.name, "failed", sum(t[0] >= 1e6 for t in res), "of", len(res))
         for t in res[:4]: print("  ", round(t[0]), *t[1:3])

@@ -1,4 +1,4 @@
-"""Write docs/case.html (CASE=sunk: docs/case-sunk.html), a page to turn the case around in a browser. It needs no network and no libraries: python case/viewer.py"""
+"""Write docs/case.html (CASE=sunk or slim: docs/case-sunk.html, docs/case-slim.html), a page to turn the case around in a browser. It needs no network and no libraries: python case/viewer.py"""
 import base64, struct
 from render import *
 GROUPS = {"cover": "Cover", "caps": "Keycaps", "switches": "Switches", "plate": "Plate", "board": "Board", "tray": "Tray"}
@@ -61,5 +61,5 @@ def main():
             vs, ts = place(s, half).tessellate(.05, .3); assert max(abs(x) for v in vs for x in v) < 327
             data.append({"g": k if k in GROUPS else "tray" if k == "magnets" else "plate" if k == "screws" else "board", "s": -1 if half.left else 1, "l": LIFT.get(k, 1), "c": [round(int(COLOR[k][i:i + 2], 16)/255, 3) for i in (1, 3, 5)],
                          "v": b64("h", [round(x*100) for v in vs for x in v]), "i": b64("I", [i for t in ts for i in t])})
-    path = os.path.join(HERE, "..", "docs", "case.html" if CASE == "flush" else "case-%s.html" % CASE); open(path, "w", encoding="utf-8").write(PAGE.replace("draft case", "draft case" + (" for PCB v0.16" if SUNK else "")).replace("JSON_HERE", json.dumps(data)).replace("GROUPS_HERE", json.dumps(GROUPS))); print("%s, %d kB" % (os.path.basename(path), os.path.getsize(path)//1000))
+    path = os.path.join(HERE, "..", "docs", "case.html" if CASE == "flush" else "case-%s.html" % CASE); open(path, "w", encoding="utf-8").write(PAGE.replace("draft case", "draft case" + {"sunk": " for PCB v0.16", "slim": " for PCB v0.19"}.get(CASE, "")).replace("JSON_HERE", json.dumps(data)).replace("GROUPS_HERE", json.dumps(GROUPS))); print("%s, %d kB" % (os.path.basename(path), os.path.getsize(path)//1000))
 if __name__ == "__main__": main()
