@@ -17,6 +17,21 @@ Two separate halves that work apart or joined at the inner edges. The magnets ar
 - Planned: magnets to join the halves and to stack them for transport, magnetic charging
 - The port at the inner edge joins the halves and takes I2C expansion boards
 
+## 3D view
+
+**Click a picture to open the model in the browser:** turn it around, take it apart, hide parts. Keycaps and electronics are plain blocks.
+
+[![Draft case for PCB v0.19, both halves](docs/img/case-slim.png)](https://i7p9h9.github.io/TypeTensor-2026/case-slim.html)
+
+**[PCB v0.19](https://i7p9h9.github.io/TypeTensor-2026/case-slim.html)**: no strip beside the keys, 10 mm at the rear, 12.2 mm in the corner with the port
+
+| [PCB v0.16](https://i7p9h9.github.io/TypeTensor-2026/case-sunk.html) | [PCB v0.15](https://i7p9h9.github.io/TypeTensor-2026/case.html) |
+|---|---|
+| [![Draft case for PCB v0.16](docs/img/case-sunk.png)](https://i7p9h9.github.io/TypeTensor-2026/case-sunk.html) | [![Draft case for PCB v0.15](docs/img/case.png)](https://i7p9h9.github.io/TypeTensor-2026/case.html) |
+| Battery and controller sunk into openings in the board, 10 to 12.2 mm | Controller soldered flat on the board, 14.1 mm |
+
+Offline: open `docs/case-slim.html`, `docs/case-sunk.html` or `docs/case.html` from a copy of the repository.
+
 ## Board
 
 Both halves are made as one panel, one above the other, and broken apart before assembly.
@@ -25,15 +40,7 @@ Both halves are made as one panel, one above the other, and broken apart before 
 
 ## Case
 
-A first parametric draft, made from the dimensions of the board. It has not been printed; several parts still have to be measured.
-
-[![Draft case: both halves with plain blocks for the keycaps](docs/img/case.png)](https://i7p9h9.github.io/TypeTensor-2026/case.html)
-
-Turn it around and take it apart in the browser:
-
-- [Case for PCB v0.15](https://i7p9h9.github.io/TypeTensor-2026/case.html)
-- [Lower case for PCB v0.16](https://i7p9h9.github.io/TypeTensor-2026/case-sunk.html), with openings in the board for the battery and the controller
-- [Case for PCB v0.19](https://i7p9h9.github.io/TypeTensor-2026/case-slim.html), without a strip beside the keys
+A parametric draft, made from the dimensions of the boards. It has not been printed; several parts still have to be measured. Details: [case/README.md](case/README.md).
 
 ## Files
 

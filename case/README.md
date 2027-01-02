@@ -38,7 +38,7 @@ USB-C is close to the desk: its middle is at 3.9 mm, and a plug 7.5 mm thick rea
 
 ### Variant for PCB v0.19
 
-`slim/` holds the case for [PCB v0.19](../hardware/pcb-v19/README.md), which has no strip beside the keys. 3D page: `docs/case-slim.html`, works offline.
+`slim/` holds the case for [PCB v0.19](../hardware/pcb-v19/README.md), which has no strip beside the keys. [3D page](https://i7p9h9.github.io/TypeTensor-2026/case-slim.html), also in the repository as `docs/case-slim.html`.
 
 ![Variant for PCB v0.19](../docs/img/case-slim.png)
 
